@@ -1316,7 +1316,27 @@ setTimeout(() => {
 /* ──────────────────────────────────────────
    Portfolio Gallery
 ────────────────────────────────────────── */
+var featuredPortfolioPhotos = {
+    'images/portfolio/home-staging/living-room-fireplace-neutral-seating.webp': 'Staged living room with a fireplace, white seating and a striped rug',
+    'images/portfolio/home-staging/living-room-glass-block-window.webp': 'Curved sofa and abstract artwork beside a glass-block window',
+    'images/portfolio/home-staging/bedroom-tufted-headboard-and-sitting-area.webp': 'Staged bedroom with a tufted headboard, layered bedding and a sitting area',
+    'images/portfolio/home-staging/dining-room-open-to-living-room.webp': 'Set dining table overlooking a staged living room and fireplace',
+    'images/portfolio/home-staging/home-office-arched-window.webp': 'Compact writing desk and white chair beside a large arched window',
+    'images/portfolio/home-staging/dining-room-oval-table-and-brass-chairs.webp': 'Oval dining table with greenery and brass-framed chairs beside a white kitchen',
+    'images/portfolio/home-staging/living-room-monochrome-art-and-sofa.webp': 'White sofa, black-and-white artwork and a low wood coffee table',
+    'images/portfolio/home-staging/bedroom-olive-throw-and-round-mirror.webp': 'Layered bed with an olive throw, striped cushions and a rounded wood mirror',
+    'images/portfolio/home-staging/dining-room-with-entry-view.webp': 'Staged dining room with a view towards the entry and staircase',
+    'images/portfolio/home-staging/bedroom-black-pillows-and-paired-art.webp': 'Staged bed with dark pillows and a pair of abstract prints',
+    'images/portfolio/home-staging/living-room-white-accent-chairs.webp': 'White accent chairs and sofa around a staged wood coffee table',
+    'images/portfolio/home-staging/landing-styled-bookshelves.webp': 'Open white bookshelves displaying plants, books and decorative objects',
+    'images/portfolio/home-staging/dining-room-table-setting-detail.webp': 'Dining table setting with woven place mats, brass candleholders and greenery',
+    'images/portfolio/home-staging/living-room-floral-vignette.webp': 'Coffee table vignette with burgundy flowers and a brass bowl',
+    'images/portfolio/home-staging/bedroom-console-and-floor-mirror.webp': 'Styled bedroom console with a framed print, flowers and two mirrors',
+    'images/portfolio/home-staging/bedroom-console-by-doorway.webp': 'Bedroom console with a brass-framed mirror beside an open doorway',
+};
+
 var portfolioImages = [
+    ...Object.keys(featuredPortfolioPhotos),
     'images/portfolio/home-staging/living-room-2.webp',
     'images/portfolio/home-staging/living-room-3.webp',
     'images/portfolio/home-staging/living-room-4.webp',
@@ -1339,6 +1359,7 @@ var portfolioInitCount = 12;
 var portfolioLightboxIdx = 0;
 
 function portfolioAltText(src) {
+    if (featuredPortfolioPhotos[src]) return featuredPortfolioPhotos[src];
     var s = src.toLowerCase();
     if (s.indexOf('living-room') > -1) return 'Professionally staged living room in Toronto';
     if (s.indexOf('bedroom') > -1)     return 'Professionally staged bedroom in Toronto';
