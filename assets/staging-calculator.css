@@ -1,0 +1,170 @@
+#staging-calculator, #staging-estimator, #quote-form { scroll-margin-top: 7rem; }
+
+.estimate-form { max-width: 62rem; }
+.estimate-form[hidden], .estimate-panel[hidden] { display: none; }
+
+.estimate-progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    margin-bottom: 1rem;
+    color: #665E51;
+    font-size: .875rem;
+}
+.estimate-progress li {
+    border-bottom: 2px solid #D7D2C9;
+    padding-bottom: .5rem;
+}
+.estimate-progress [aria-current="step"] {
+    border-color: #8B6E27;
+    color: #0A0A0A;
+    font-weight: 600;
+}
+
+.estimate-panel {
+    min-width: 0;
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid #E1DDD5;
+    background: #fff;
+}
+.estimate-panel h3:focus { outline: none; }
+.estimate-packages, .estimate-details, .estimate-durations, .estimate-rooms { display: grid; gap: .625rem; }
+.estimate-package {
+    display: grid;
+    gap: .5rem;
+    min-height: 8rem;
+    padding: 1.5rem;
+    align-content: center;
+    border: 1px solid #D7D2C9;
+    background: #FAFAF8;
+    text-align: left;
+}
+.estimate-package:hover { border-color: #8B6E27; }
+.estimate-package-luxury { background: #0A0A0A; color: #fff; }
+.estimate-step-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+.estimate-package-name {
+    border: 1px solid #D7D2C9;
+    padding: .25rem .625rem;
+    color: #665E51;
+    font-size: .875rem;
+}
+.estimate-durations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.estimate-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.estimate-label {
+    display: block;
+    margin-bottom: .5rem;
+    color: #292621;
+    font-weight: 600;
+}
+.estimate-field {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: .625rem .75rem;
+    border: 1px solid #D7D2C9;
+    background: #FAFAF8;
+    color: #0A0A0A;
+}
+.estimate-choice {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-width: 0;
+    min-height: 3rem;
+    padding: .625rem;
+    border: 1px solid #D7D2C9;
+    cursor: pointer;
+}
+.estimate-choice:has(input:checked) { border-color: #8B6E27; background: #F7F2E5; }
+.estimate-choice input { flex: none; accent-color: #775D21; }
+.estimate-choice:hover { border-color: #8B6E27; }
+.estimate-choice:focus-within, .estimate-field:focus-visible, .estimate-panel button:focus-visible {
+    outline: 2px solid #8B6E27;
+    outline-offset: 2px;
+}
+.estimate-error { margin-top: .5rem; color: #8A3326; font-size: .875rem; }
+
+.estimate-summary {
+    border-color: #0A0A0A;
+    background: #0A0A0A;
+    color: #fff;
+}
+.estimate-total {
+    display: block;
+    margin-top: .25rem;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1.12;
+}
+.estimate-review {
+    display: grid;
+    gap: .75rem;
+    font-size: .875rem;
+}
+.estimate-review dt { color: #D4D0C8; }
+.estimate-review dd { overflow-wrap: anywhere; }
+.estimate-note { margin-top: 1rem; color: #D4D0C8; font-size: .875rem; }
+.estimate-actions { display: flex; flex-wrap: wrap; gap: .625rem; }
+.estimate-back, .estimate-continue {
+    min-height: 3rem;
+    padding: .75rem 1rem;
+    font-weight: 600;
+}
+.estimate-back { border: 1px solid #D7D2C9; }
+.estimate-back:hover { border-color: #8B6E27; }
+.estimate-continue {
+    background: #0A0A0A;
+    color: #fff;
+}
+.estimate-continue:hover { background: #34312B; }
+.estimate-summary .estimate-continue, .quote-request .estimate-continue {
+    background: #fff;
+    color: #0A0A0A;
+}
+.estimate-summary .estimate-continue:hover, .quote-request .estimate-continue:hover { background: #F1DFC0; }
+
+.quote-request {
+    max-width: 62rem;
+    margin-top: 1.25rem;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+.quote-attachment {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(212,175,55,.45);
+    color: #fff;
+}
+.quote-attachment p {
+    margin: .25rem 0;
+    color: #DDD6CB;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+}
+.quote-attachment button {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    font-size: .875rem;
+}
+
+@media (max-width: 539px) {
+    .estimate-durations .estimate-choice {
+        gap: .375rem;
+        padding-inline: .375rem;
+        font-size: .875rem;
+        white-space: nowrap;
+    }
+}
+@media (min-width: 540px) {
+    .estimate-details, .estimate-packages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 720px) {
+    .estimate-details, .estimate-rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .estimate-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .estimate-summary .estimate-actions { grid-column: 1 / -1; }
+}
