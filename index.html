@@ -201,8 +201,10 @@
         }
 
         /* ── Navbar ── */
+        .brand-logo { display: block; max-width: 100%; height: auto; }
+        footer .brand-logo { mix-blend-mode: lighten; }
         #navbar { transition: background .4s ease, box-shadow .4s ease, padding .4s ease; }
-        #navbar.scrolled { background: rgba(10,10,10,.96) !important; backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(255,255,255,.06); padding-top: 14px; padding-bottom: 14px; }
+        #navbar.scrolled { background: rgba(10,10,10,.96) !important; backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(255,255,255,.06); padding-top: 5px; padding-bottom: 5px; }
 
         /* ── Hero ── */
         .hero-grid-bg {
@@ -462,26 +464,12 @@
 <!-- ═══════════════════════════════════════════════
      NAVIGATION
 ═══════════════════════════════════════════════ -->
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-5 px-4 md:px-8">
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-2 px-4 md:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
 
         <!-- Logo -->
         <a href="#home" class="cursor-pointer flex-shrink-0" aria-label="NH Home Staging & Renovations">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 58" height="56" role="img" aria-label="NH Home Staging & Renovations logo">
-                <title>NH Home Staging &amp; Renovations</title>
-                <!-- Outer border -->
-                <rect x="0.75" y="0.75" width="226.5" height="56.5" fill="none" stroke="white" stroke-width="1"/>
-                <!-- Inner border -->
-                <rect x="4" y="4" width="220" height="50" fill="none" stroke="white" stroke-width="0.45" opacity="0.5"/>
-                <!-- Vertical divider after NH box -->
-                <line x1="61" y1="4" x2="61" y2="54" stroke="white" stroke-width="0.6" opacity="0.5"/>
-                <!-- NH text -->
-                <text x="30.5" y="37" font-family="Cinzel, serif" font-size="19" font-weight="500" fill="white" text-anchor="middle" letter-spacing="1.5">NH</text>
-                <!-- HOME STAGING & -->
-                <text x="144" y="24.5" font-family="Cinzel, serif" font-size="7.8" font-weight="400" fill="white" text-anchor="middle" letter-spacing="3.8">HOME STAGING &amp;</text>
-                <!-- RENOVATIONS -->
-                <text x="144" y="39.5" font-family="Cinzel, serif" font-size="7.8" font-weight="400" fill="white" text-anchor="middle" letter-spacing="5">RENOVATIONS</text>
-            </svg>
+            <img src="images/logos/nh-home-staging-white-compact.png" alt="" width="128" height="79" class="brand-logo">
         </a>
 
         <!-- Desktop nav -->
@@ -1386,21 +1374,7 @@
             <!-- Brand -->
             <div class="md:col-span-2">
                 <div class="mb-6">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 58" height="50" role="img" aria-label="NH Home Staging & Renovations logo">
-                        <title>NH Home Staging &amp; Renovations</title>
-                        <!-- Outer border -->
-                        <rect x="0.75" y="0.75" width="226.5" height="56.5" fill="none" stroke="white" stroke-width="1"/>
-                        <!-- Inner border -->
-                        <rect x="4" y="4" width="220" height="50" fill="none" stroke="white" stroke-width="0.45" opacity="0.5"/>
-                        <!-- Vertical divider after NH box -->
-                        <line x1="61" y1="4" x2="61" y2="54" stroke="white" stroke-width="0.6" opacity="0.5"/>
-                        <!-- NH text -->
-                        <text x="30.5" y="37" font-family="Cinzel, serif" font-size="19" font-weight="500" fill="white" text-anchor="middle" letter-spacing="1.5">NH</text>
-                        <!-- HOME STAGING & -->
-                        <text x="144" y="24.5" font-family="Cinzel, serif" font-size="7.8" font-weight="400" fill="white" text-anchor="middle" letter-spacing="3.8">HOME STAGING &amp;</text>
-                        <!-- RENOVATIONS -->
-                        <text x="144" y="39.5" font-family="Cinzel, serif" font-size="7.8" font-weight="400" fill="white" text-anchor="middle" letter-spacing="5">RENOVATIONS</text>
-                    </svg>
+                    <img src="images/logos/nh-home-staging-white.png" alt="NH Home Staging — Luxury Staging Studio" width="256" height="195" class="brand-logo" loading="lazy" decoding="async">
                 </div>
                 <p class="text-white/60 text-sm leading-relaxed max-w-xs">Toronto's trusted home staging and interior design studio — reliable, affordable, quality staging with quick turnaround, serving Toronto, Brampton and the GTA.</p>
                 <p class="text-white/45 text-xs mt-4">Toronto, Ontario, Canada</p>
