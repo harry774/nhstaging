@@ -100,9 +100,9 @@
               }
             ]
           },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accessory & Styling Package" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airbnb Styling" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Design & Small Renovation" } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Accessory & Styling Packages" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Design" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Airbnb Styling" } }
         ]
       }
     }
@@ -155,6 +155,7 @@
     <!-- Tailwind (precompiled — replaces the render-blocking CDN runtime).
          Rebuild after changing classes in index.html: npm run build:css -->
     <link rel="stylesheet" href="/assets/tailwind.min.css">
+    <link rel="stylesheet" href="assets/site-brand.css">
     <link rel="stylesheet" href="assets/staging-calculator.css">
 
     <style>
@@ -197,10 +198,13 @@
         }
 
         /* ── Navbar ── */
-        .brand-logo { display: block; max-width: 100%; height: auto; }
-        footer .brand-logo { mix-blend-mode: lighten; }
         #navbar { transition: background .4s ease, box-shadow .4s ease, padding .4s ease; }
         #navbar.scrolled { background: rgba(10,10,10,.96) !important; backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(255,255,255,.06); padding-top: 5px; padding-bottom: 5px; }
+        .site-nav-desktop { display: none; }
+        @media (min-width: 1220px) {
+            .site-nav-desktop { display: flex; }
+            .site-nav-mobile { display: none; }
+        }
 
         /* ── Hero ── */
         .hero-grid-bg {
@@ -402,12 +406,13 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between">
 
         <!-- Logo -->
-        <a href="#home" class="cursor-pointer flex-shrink-0" aria-label="NH Home Staging & Renovations">
-            <img src="images/logos/nh-home-staging-white-compact.png" alt="" width="128" height="79" class="brand-logo">
+        <a href="#home" class="brand-lockup cursor-pointer flex-shrink-0" aria-label="NH Home Staging &amp; Interior Design — home">
+            <img src="images/logos/nh-home-staging-white-compact.png" alt="" width="128" height="79">
+            <span class="brand-caption">Home Staging &amp; Interior Design</span>
         </a>
 
         <!-- Desktop nav -->
-        <div class="hidden lg:flex items-center gap-7">
+        <div class="site-nav-desktop items-center gap-7">
             <a href="#home"         class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Home</a>
             <a href="#services"     class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Services</a>
             <a href="#portfolio"    class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Portfolio</a>
@@ -419,14 +424,14 @@
         </div>
 
         <!-- Mobile hamburger -->
-        <button id="menu-btn" class="lg:hidden text-white cursor-pointer p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
+        <button id="menu-btn" class="site-nav-mobile text-white cursor-pointer p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
             <svg id="icon-open"  width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             <svg id="icon-close" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" class="hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
     </div>
 
     <!-- Mobile dropdown -->
-    <div id="mobile-menu" class="lg:hidden" style="background:rgba(10,10,10,.97);backdrop-filter:blur(16px);">
+    <div id="mobile-menu" class="site-nav-mobile" style="background:rgba(10,10,10,.97);backdrop-filter:blur(16px);">
         <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
             <a href="#home"         class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Home</a>
             <a href="#services"     class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Services</a>
@@ -466,9 +471,9 @@
             <p class="label label-light mb-8 reveal">Toronto &amp; GTA's Trusted Home Staging Studio</p>
 
             <h1 class="font-heading text-white font-semibold leading-[1.02] tracking-[-0.02em] reveal d1"
-                style="font-size: clamp(2.8rem, 7vw, 7rem);">
+                style="font-size: clamp(1.8rem, 8.5vw, 5.5rem);">
                 Home Staging<br>
-                <span class="text-white/25">&amp;</span> Renovations
+                <span class="text-white/25">&amp;</span> Interior Design
             </h1>
 
             <p class="text-white/55 text-lg md:text-xl font-light leading-relaxed mt-8 max-w-2xl reveal d2">
@@ -631,26 +636,26 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 16l5-5 4 4 2-2 7 7"/><circle cx="16" cy="9" r="1"/></svg>
                 </div>
                 <div class="w-5 h-px bg-gray-200 mb-6"></div>
-                <h3 class="font-heading text-2xl font-semibold mb-4">Accessory &amp; Styling Package</h3>
+                <h3 class="font-heading text-2xl font-semibold mb-4">Accessory &amp; Styling Packages</h3>
                 <p class="text-stone text-sm leading-relaxed">We style rooms around your existing furniture with accessories, textiles and artwork to bring the space together for listing photos and showings.</p>
             </div>
 
-            <div id="airbnb-styling" class="service-card border border-gray-100 p-10 reveal d3">
+            <div id="interior-design-small-renovation" class="service-card border border-gray-100 p-10 reveal d3">
+                <div class="w-11 h-11 border border-gray-200 flex items-center justify-center mb-8" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
+                <div class="w-5 h-px bg-gray-200 mb-6"></div>
+                <h3 class="font-heading text-2xl font-semibold mb-4">Interior Design</h3>
+                <p class="text-stone text-sm leading-relaxed">We refresh rooms with accent furniture, paint, wallpaper and décor, guided by your taste and how you use the space.</p>
+            </div>
+
+            <div id="airbnb-styling" class="service-card border border-gray-100 p-10 reveal d4">
                 <div class="w-11 h-11 border border-gray-200 flex items-center justify-center mb-8" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18V6m0 9h18v3M3 12h18v3M7 12V9h5v3"/></svg>
                 </div>
                 <div class="w-5 h-px bg-gray-200 mb-6"></div>
                 <h3 class="font-heading text-2xl font-semibold mb-4">Airbnb Styling</h3>
                 <p class="text-stone text-sm leading-relaxed">We style short-term rentals for inviting listing photos and a comfortable stay, with practical layouts and décor for guests.</p>
-            </div>
-
-            <div id="interior-design-small-renovation" class="service-card border border-gray-100 p-10 reveal d4">
-                <div class="w-11 h-11 border border-gray-200 flex items-center justify-center mb-8" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                </div>
-                <div class="w-5 h-px bg-gray-200 mb-6"></div>
-                <h3 class="font-heading text-2xl font-semibold mb-4">Interior Design &amp; Small Renovation</h3>
-                <p class="text-stone text-sm leading-relaxed">We refresh rooms with accent furniture, paint, wallpaper and décor, with small renovations that don’t require demolition.</p>
             </div>
 
         </div>
@@ -702,7 +707,7 @@
 
             <!-- Text -->
             <div class="reveal-left">
-                <p class="label label-light mb-6">Design Process</p>
+                <p class="label label-light mb-6">Interior Design Process</p>
                 <h2 class="font-heading text-white text-4xl md:text-5xl font-semibold mb-8">Mood Boards</h2>
                 <div class="w-10 h-px bg-white/20 mb-8"></div>
                 <p class="text-white/55 text-base leading-relaxed mb-5">
@@ -1178,7 +1183,10 @@
             <!-- Brand -->
             <div class="md:col-span-2">
                 <div class="mb-6">
-                    <img src="images/logos/nh-home-staging-white.png" alt="NH Home Staging — Luxury Staging Studio" width="256" height="195" class="brand-logo" loading="lazy" decoding="async">
+                    <div class="brand-lockup brand-lockup-footer">
+                        <img src="images/logos/nh-home-staging-white-compact.png" alt="NH" width="256" height="158" loading="lazy" decoding="async">
+                        <span class="brand-caption">Home Staging &amp; Interior Design</span>
+                    </div>
                 </div>
                 <p class="text-white/60 text-sm leading-relaxed max-w-xs">Toronto's trusted home staging and interior design studio — reliable, affordable, quality staging with quick turnaround, serving Toronto, Brampton and the GTA.</p>
                 <p class="text-white/45 text-xs mt-4">Toronto, Ontario, Canada</p>
@@ -1199,9 +1207,9 @@
                 <div class="label label-light mb-6">Services</div>
                 <ul class="space-y-3">
                     <li><a href="#professional-home-staging" class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Professional Home Staging</a></li>
-                    <li><a href="#accessory-styling" class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Accessory &amp; Styling Package</a></li>
+                    <li><a href="#accessory-styling" class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Accessory &amp; Styling Packages</a></li>
+                    <li><a href="#interior-design-small-renovation" class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Interior Design</a></li>
                     <li><a href="#airbnb-styling" class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Airbnb Styling</a></li>
-                    <li><a href="#interior-design-small-renovation" class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Interior Design &amp; Small Renovation</a></li>
                     <li><a href="#moodboards" class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Mood Board Sessions</a></li>
                     <li><a href="#contact"   class="text-white/50 hover:text-white text-sm transition-colors cursor-pointer ul-link">Free Consultation</a></li>
                 </ul>
