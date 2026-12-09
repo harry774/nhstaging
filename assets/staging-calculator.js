@@ -8,6 +8,8 @@
     const packageName = document.getElementById('estimate-package-name');
     const summary = document.getElementById('estimate-review');
     const total = document.getElementById('estimate-total');
+    const estimateEmail = document.getElementById('estimate-email');
+    const quoteButton = document.getElementById('estimate-to-quote');
     const quoteForm = document.getElementById('quote-form');
     const attachment = document.getElementById('quote-attachment');
     const attachmentDetails = document.getElementById('quote-attachment-details');
@@ -46,6 +48,7 @@
             else progress[index].setAttribute('aria-current', 'step');
         });
         detailsStep.disabled = detailsStep !== active;
+        estimateEmail.disabled = name !== 'summary';
         active.querySelector('h3').focus({ preventScroll: true });
         form.scrollIntoView({ block: 'start' });
     }
@@ -119,13 +122,15 @@
         renderEstimate(fields, price);
     });
 
-    document.getElementById('estimate-to-quote').addEventListener('click', () => {
+    quoteButton.addEventListener('click', () => {
+        if (!estimateEmail.reportValidity()) return;
         quoteForm.elements.staging_estimate.value = [
             'Home staging estimate',
             ...estimate.fields.map(([name, value]) => `${name}: ${value}`),
             `Total (all charges included): ${estimate.price} CAD`,
         ].join('\n');
         quoteForm.elements.property_type.value = estimate.propertyType;
+        quoteForm.elements.email.value = estimateEmail.value;
         attachmentDetails.textContent = `${selectedPackage} · ${estimate.date} · ${estimate.price} CAD`;
         attachment.hidden = false;
         document.getElementById('q-success').classList.add('hidden');
@@ -135,12 +140,23 @@
         quoteForm.elements.fname.focus({ preventScroll: true });
     });
 
+    estimateEmail.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        quoteButton.click();
+    });
+    quoteForm.elements.email.addEventListener('input', () => {
+        estimateEmail.value = quoteForm.elements.email.value;
+    });
     document.getElementById('quote-attachment-remove').addEventListener('click', () => {
         clearAttachment();
         quoteForm.hidden = true;
-        document.getElementById('estimate-to-quote').focus();
+        quoteButton.focus();
     });
-    quoteForm.addEventListener('reset', clearAttachment);
+    quoteForm.addEventListener('reset', () => {
+        estimateEmail.value = '';
+        clearAttachment();
+    });
 
     form.hidden = false;
 })();
