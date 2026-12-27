@@ -29,6 +29,15 @@
     border: 1px solid #E1DDD5;
     background: #fff;
 }
+.occupied-option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid #D7D2C9;
+    padding-top: 1.5rem;
+}
 .estimate-panel h3:focus { outline: none; }
 .estimate-packages, .estimate-details, .estimate-durations, .estimate-rooms { display: grid; gap: .625rem; }
 .estimate-package {
@@ -96,10 +105,11 @@
     background: #0A0A0A;
     color: #fff;
 }
-.estimate-total {
+.estimate-total:not([hidden]) {
     display: block;
     margin-top: .25rem;
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    text-wrap: balance;
     line-height: 1.12;
 }
 .estimate-review {

@@ -156,7 +156,7 @@
          Rebuild after changing classes in index.html: npm run build:css -->
     <link rel="stylesheet" href="/assets/tailwind.min.css">
     <link rel="stylesheet" href="assets/site-brand.css">
-    <link rel="stylesheet" href="assets/staging-calculator.css">
+    <link rel="stylesheet" href="assets/staging-calculator.css?v=vacant2">
 
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -976,7 +976,7 @@
     <div class="max-w-7xl mx-auto px-4 md:px-8">
         <div class="mb-10">
             <h2 id="staging-calculator-title" class="font-heading text-4xl md:text-5xl font-semibold">Staging Quote Calculator</h2>
-            <p class="text-stone mt-4">Choose a package and the rooms you’d like staged to see your total in Canadian dollars.</p>
+            <p class="text-stone mt-4">Get a price range for a vacant home or message us about staging an occupied home.</p>
         </div>
         <form id="staging-estimator" class="estimate-form" hidden>
             <ol class="estimate-progress" aria-label="Calculator steps">
@@ -985,16 +985,20 @@
                 <li>Estimate</li>
             </ol>
             <div class="estimate-panel" data-estimate-step="package">
-                <h3 class="font-heading text-2xl font-semibold" tabindex="-1">Choose a staging package</h3>
+                <h3 class="font-heading text-2xl font-semibold" tabindex="-1">Vacant staging</h3>
                 <div class="estimate-packages">
-                    <button type="button" class="estimate-package" data-package="Essential">
-                        <span class="font-heading text-xl font-semibold">Essential</span>
-                        <span>Standard home staging</span>
+                    <button type="button" class="estimate-package" data-package="Standard">
+                        <span class="font-heading text-xl font-semibold">Standard</span>
+                        <span>Room-by-room pricing</span>
                     </button>
                     <button type="button" class="estimate-package estimate-package-luxury" data-package="Luxury">
                         <span class="font-heading text-xl font-semibold">Luxury</span>
-                        <span>Premium home staging</span>
+                        <span>Premium vacant staging</span>
                     </button>
+                </div>
+                <div class="occupied-option">
+                    <h3 class="font-heading text-2xl font-semibold">Occupied staging</h3>
+                    <button type="button" id="occupied-inquiry" class="estimate-continue">Message Us About Occupied Staging</button>
                 </div>
             </div>
             <fieldset class="estimate-panel" data-estimate-step="details" aria-labelledby="estimate-details-title" disabled hidden>
@@ -1017,12 +1021,12 @@
                         <label for="estimate-size" class="estimate-label">Property size</label>
                         <select id="estimate-size" name="property_size" class="estimate-field" required>
                             <option value="" disabled selected>Select square footage</option>
-                            <option value="0">Up to 1,000 sq. ft.</option>
-                            <option value="1">1,001–1,500 sq. ft.</option>
-                            <option value="2">1,501–2,000 sq. ft.</option>
-                            <option value="3">2,001–2,500 sq. ft.</option>
-                            <option value="4">2,501–3,000 sq. ft.</option>
-                            <option value="5">Above 3,000 sq. ft.</option>
+                            <option value="1000">Up to 1,000 sq. ft.</option>
+                            <option value="1500">1,001–1,500 sq. ft.</option>
+                            <option value="2000">1,501–2,000 sq. ft.</option>
+                            <option value="2500">2,001–2,500 sq. ft.</option>
+                            <option value="3000">2,501–3,000 sq. ft.</option>
+                            <option value="over3000">Above 3,000 sq. ft.</option>
                         </select>
                     </div>
                     <div>
@@ -1050,11 +1054,10 @@
             </fieldset>
             <div class="estimate-panel estimate-summary" data-estimate-step="summary" hidden>
                 <div>
-                    <h3 class="font-heading text-xl font-semibold" tabindex="-1">Your staging estimate</h3>
-                    <output id="estimate-total" class="estimate-total font-heading" aria-label="Total price in Canadian dollars" aria-live="polite"></output>
-                    <p class="label label-light">Total · CAD</p>
-                    <p class="estimate-note">Our price is flat and includes all charges.</p>
-                    <p class="estimate-note">Estimate based on selected areas. Final inventory and scope are confirmed in your written proposal that we will send you shortly.</p>
+                    <h3 id="estimate-heading" class="font-heading text-xl font-semibold" tabindex="-1">Your estimated staging cost</h3>
+                    <output id="estimate-total" class="estimate-total font-heading" aria-label="Estimated price range in Canadian dollars" aria-live="polite"></output>
+                    <p id="estimate-cad" class="label label-light">CAD</p>
+                    <p class="estimate-note">Our written quote will confirm the final staging cost based on your property’s layout and condition.</p>
                     <div class="mt-6">
                         <label for="estimate-email" class="label label-light block mb-2">Email for your final quote *</label>
                         <input id="estimate-email" type="email" autocomplete="email" class="field" placeholder="jane@example.com" required disabled>
@@ -1068,15 +1071,31 @@
             </div>
         </form>
         <form id="quote-form" class="quote-request bg-ink text-white" hidden novalidate onsubmit="handleQuote(event)">
-            <h3 class="font-heading text-2xl font-semibold mb-6">Request This Quote</h3>
+            <h3 id="quote-heading" class="font-heading text-2xl font-semibold mb-6">Request This Quote</h3>
             <input type="hidden" name="staging_estimate" value="">
-            <input type="hidden" name="property_type" value="">
             <div id="quote-attachment" class="quote-attachment" hidden>
-                <strong>Staging estimate attached</strong>
+                <strong id="quote-context">Staging estimate attached</strong>
                 <p id="quote-attachment-details"></p>
                 <button type="button" id="quote-attachment-remove">Back to Estimate</button>
             </div>
-            <div class="grid grid-cols-2 gap-4 mb-4">
+            <fieldset id="occupied-details" class="mb-4" disabled hidden>
+                <legend class="label label-light mb-4">Occupied staging</legend>
+                <div class="mb-4">
+                    <label for="q-address" class="label label-light block mb-2">Property Address *</label>
+                    <input type="text" id="q-address" name="property_address" required autocomplete="street-address" class="field" placeholder="Street address, unit, city and postal code">
+                </div>
+                <div class="estimate-packages">
+                    <div>
+                        <label for="q-type" class="label label-light block mb-2">Property Type *</label>
+                        <select id="q-type" name="property_type" class="field" required></select>
+                    </div>
+                    <div>
+                        <label for="q-size" class="label label-light block mb-2">Square Footage (sq. ft.) *</label>
+                        <input type="number" id="q-size" name="square_footage" class="field" min="1" required placeholder="e.g. 1800">
+                    </div>
+                </div>
+            </fieldset>
+            <div class="estimate-packages mb-4">
                 <div>
                     <label for="q-fname" class="label label-light block mb-2">First Name *</label>
                     <input type="text" id="q-fname" name="fname" required autocomplete="given-name" class="field" placeholder="Jane">
@@ -1498,9 +1517,12 @@ function handleQuote(e) {
         return;
     }
 
-    /* Basic validation — required fields and a sane email shape. */
-    if (!form.fname.value.trim() || !form.lname.value.trim() ||
-        !form.property_type.value || !form.staging_estimate.value) {
+    const occupied = !document.getElementById('occupied-details').disabled;
+    const missingDetails = occupied
+        ? !form.property_address.value.trim() || !form.message.value.trim()
+        : !form.staging_estimate.value;
+    if (!form.fname.value.trim() || !form.lname.value.trim() || missingDetails || !form.checkValidity()) {
+        form.reportValidity();
         showQuoteError(errEl, 'Please fill in all required fields.');
         return;
     }
@@ -1536,8 +1558,16 @@ function handleQuote(e) {
     }
 
     btn.disabled = true;
+    const submitText = label.textContent;
     label.textContent = 'Sending…';
 
+    const inquiry = occupied ? [
+        'Occupied staging inquiry',
+        `Property address: ${form.property_address.value.trim()}`,
+        `Property type: ${form.property_type.selectedOptions[0].textContent}`,
+        `Property size: ${form.square_footage.value} sq. ft.`,
+        `Requirements: ${form.message.value.trim()}`,
+    ].join('\n') : [form.staging_estimate.value, form.message.value.trim()].filter(Boolean).join('\n\n');
     const params = {
         from_name: `${form.fname.value.trim()} ${form.lname.value.trim()}`.trim(),
         first_name: form.fname.value.trim(),
@@ -1549,7 +1579,7 @@ function handleQuote(e) {
         bedrooms: '—',
         washrooms: '—',
         service: 'home-staging',
-        message: [form.message.value.trim(), form.staging_estimate.value].filter(Boolean).join('\n\n') || '—',
+        message: inquiry,
         to_email: CONTACT_TO_EMAIL,
     };
     if (captchaToken) params['g-recaptcha-response'] = captchaToken;
@@ -1563,14 +1593,14 @@ function handleQuote(e) {
             if (RECAPTCHA_SITE_KEY && window.grecaptcha) grecaptcha.reset(window.qCaptchaWidgetId);
             setTimeout(() => {
                 btn.disabled = false;
-                label.textContent = 'Send Quote Request';
+                label.textContent = submitText;
                 succ.classList.add('hidden');
             }, 5000);
         })
         .catch((err) => {
             console.error('EmailJS quote error:', err);
             btn.disabled = false;
-            label.textContent = 'Send Quote Request';
+            label.textContent = submitText;
             if (RECAPTCHA_SITE_KEY && window.grecaptcha) grecaptcha.reset(window.qCaptchaWidgetId);
             showQuoteError(errEl, QUOTE_ERR_DEFAULT);
         });
@@ -2068,7 +2098,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div id="lb-counter" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.4);font-size:11px;letter-spacing:.2em;font-family:'Josefin Sans',sans-serif;"></div>
 </div>
 
-<script src="assets/staging-calculator.js?v=a5d879e" defer></script>
+<script src="assets/staging-calculator.js?v=vacant2" defer></script>
 <!-- EmailJS — sends the Quote form & Chat widget without a backend -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <!-- reCAPTCHA v2 — loaded only when RECAPTCHA_SITE_KEY is set -->

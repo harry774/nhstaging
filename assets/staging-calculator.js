@@ -20,25 +20,65 @@
     let selectedPackage;
     let estimate;
 
-    const roomRates = [
-        [['Living room', 'Family room'], { 45: 550, 60: 650, 90: 750 }, 100],
-        [['Breakfast area'], { 45: 250, 60: 300, 90: 350 }],
-        [['Dining area'], { 45: 350, 60: 400, 90: 450 }, 100],
-        [['Primary bedroom'], { 45: 250, 60: 300, 90: 350 }],
-        [['Bedroom 1', 'Bedroom 2', 'Bedroom 3', 'Bedroom 4'], { 45: 200, 60: 250, 90: 300 }],
-        [['Kitchen', 'Washroom'], { 45: 0, 60: 0, 90: 0 }],
-        [['Hallways', 'Entryway'], { 45: 50, 60: 50, 90: 50 }],
-    ];
+    // Standard CAD rates for 45, 60 and 90 days, respectively.
+    const standard = {
+        'Living room': [400, 450, 500],
+        'Family room': [400, 450, 500],
+        'Dining room': [350, 400, 500],
+        'Breakfast area': [200, 200, 200],
+        'Primary bedroom': [200, 350, 500],
+        'Bedroom 1': [175, 200, 250],
+        'Bedroom 2': [175, 200, 250],
+        'Bedroom 3': [175, 200, 250],
+        'Bedroom 4': [175, 200, 250],
+        'Kitchen': [0, 0, 0],
+        'Office / Den': [150, 150, 150],
+        'Entryway': [0, 0, 0],
+        'Bathrooms': [0, 0, 0],
+        'Basement sitting area': [250, 300, 325],
+    };
+    const detached = {
+        ...standard,
+        'Living room': [450, 500, 550],
+        'Family room': [450, 500, 550],
+    };
+    const largeDetached = {
+        ...detached,
+        'Living room': [450, 550, 650],
+        'Bedroom 1': [200, 200, 250],
+        'Bedroom 2': [200, 200, 250],
+        'Bedroom 3': [200, 200, 250],
+        'Bedroom 4': [200, 200, 250],
+        'Office / Den': [200, 200, 200],
+    };
 
-    const rooms = roomRates.flatMap(([names, rates, luxurySurcharge = 50]) => names.map(name => {
+    function getRange(type, size, duration, selectedRooms) {
+        let rates = standard;
+        if (type === 'detached') {
+            if (size === 'over3000') return null;
+            rates = Number(size) <= 2000 ? detached : largeDetached;
+        }
+        const column = ['45', '60', '90'].indexOf(duration);
+        const extra = selectedPackage === 'Luxury' ? 45 : 0;
+        const base = selectedRooms.reduce((sum, room) => sum + rates[room.name][column] + extra, 0);
+        return `${currency.format(base)}–${currency.format(base + 150)}`;
+    }
+
+    const rooms = Object.keys(standard).map(name => {
         const label = document.createElement('label');
         label.className = 'estimate-choice';
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         label.append(checkbox, name);
         roomGrid.append(label);
-        return { name, rates, checkbox, luxurySurcharge };
-    }));
+        return { name, checkbox };
+    });
+
+    const occupiedDetails = document.getElementById('occupied-details');
+    const messageLabel = document.querySelector('label[for="q-msg"]');
+    for (const option of form.elements.property_type.options) {
+        quoteForm.elements.property_type.append(option.cloneNode(true));
+    }
 
     function showStep(name) {
         const active = steps.find(step => step.dataset.estimateStep === name);
@@ -63,16 +103,46 @@
             row.append(label, detail);
             return row;
         }));
-        total.value = price;
+        total.value = price || '';
+        total.hidden = !price;
+        document.getElementById('estimate-cad').hidden = !price;
+        document.getElementById('estimate-heading').textContent = price
+            ? 'Your estimated staging cost'
+            : 'Detached homes above 3,000 sq. ft. need a custom quote';
         showStep('summary');
     }
 
-    function clearAttachment() {
-        quoteForm.elements.staging_estimate.value = '';
-        quoteForm.elements.property_type.value = '';
-        attachmentDetails.textContent = '';
-        attachment.hidden = true;
+    function openInquiry(occupied) {
+        occupiedDetails.hidden = !occupied;
+        occupiedDetails.disabled = !occupied;
+        quoteForm.elements.message.required = occupied;
+        messageLabel.textContent = occupied ? 'Occupied staging requirements *' : 'Additional Details';
+        document.getElementById('quote-heading').textContent = occupied ? 'Message Us' : 'Request This Quote';
+        document.getElementById('q-btn-label').textContent = occupied ? 'Send Message' : 'Send Quote Request';
+        document.getElementById('quote-attachment-remove').textContent = occupied ? 'Back to Packages' : 'Back to Estimate';
+        document.getElementById('q-success').classList.add('hidden');
+        document.getElementById('q-error').classList.add('hidden');
+        attachment.hidden = false;
+        quoteForm.hidden = false;
+        quoteForm.scrollIntoView({ block: 'start' });
+        quoteForm.elements.fname.focus({ preventScroll: true });
     }
+
+    function closeInquiry() {
+        const email = quoteForm.elements.email.value;
+        quoteForm.reset();
+        if (occupiedDetails.disabled) estimateEmail.value = email;
+        quoteForm.hidden = true;
+        form.hidden = false;
+    }
+
+    const occupiedButton = document.getElementById('occupied-inquiry');
+    occupiedButton.addEventListener('click', () => {
+        form.hidden = true;
+        document.getElementById('quote-context').textContent = 'Occupied staging inquiry';
+        attachmentDetails.textContent = 'Tell us which rooms need staging and which furnishings you’d like to use.';
+        openInquiry(true);
+    });
 
     for (const button of form.querySelectorAll('[data-package]')) {
         button.addEventListener('click', () => {
@@ -83,8 +153,7 @@
     }
     for (const button of form.querySelectorAll('[data-estimate-back]')) {
         button.addEventListener('click', () => {
-            clearAttachment();
-            quoteForm.hidden = true;
+            if (!quoteForm.hidden) closeInquiry();
             showStep(button.dataset.estimateBack);
         });
     }
@@ -105,13 +174,10 @@
 
         const propertyType = form.elements.property_type;
         const propertySize = form.elements.property_size;
-        const sizeSurcharge = Number(propertySize.value) * 50;
         const date = dateFormat.format(form.elements.staging_date.valueAsDate);
-        const luxury = selectedPackage === 'Luxury';
-        const price = currency.format(roomsToStage.reduce((sum, room) =>
-            sum + room.rates[duration] + sizeSurcharge + (luxury ? room.luxurySurcharge : 0), 0));
+        const price = getRange(propertyType.value, propertySize.value, duration, roomsToStage);
         const fields = [
-            ['Package', selectedPackage],
+            ['Package', `Vacant · ${selectedPackage}`],
             ['Property type', propertyType.selectedOptions[0].textContent],
             ['Property size', propertySize.selectedOptions[0].textContent],
             ['Preferred staging date', date],
@@ -124,20 +190,17 @@
 
     quoteButton.addEventListener('click', () => {
         if (!estimateEmail.reportValidity()) return;
+        const range = estimate.price ? `${estimate.price} CAD` : 'Custom quote required';
         quoteForm.elements.staging_estimate.value = [
-            'Home staging estimate',
+            'Vacant staging inquiry',
             ...estimate.fields.map(([name, value]) => `${name}: ${value}`),
-            `Total (all charges included): ${estimate.price} CAD`,
+            `Estimated cost: ${range}`,
         ].join('\n');
         quoteForm.elements.property_type.value = estimate.propertyType;
         quoteForm.elements.email.value = estimateEmail.value;
-        attachmentDetails.textContent = `${selectedPackage} · ${estimate.date} · ${estimate.price} CAD`;
-        attachment.hidden = false;
-        document.getElementById('q-success').classList.add('hidden');
-        document.getElementById('q-error').classList.add('hidden');
-        quoteForm.hidden = false;
-        quoteForm.scrollIntoView({ block: 'start' });
-        quoteForm.elements.fname.focus({ preventScroll: true });
+        document.getElementById('quote-context').textContent = 'Vacant staging details attached';
+        attachmentDetails.textContent = `${selectedPackage} · ${estimate.date} · ${range}`;
+        openInquiry(false);
     });
 
     estimateEmail.addEventListener('keydown', event => {
@@ -146,16 +209,21 @@
         quoteButton.click();
     });
     quoteForm.elements.email.addEventListener('input', () => {
-        estimateEmail.value = quoteForm.elements.email.value;
+        if (occupiedDetails.disabled) estimateEmail.value = quoteForm.elements.email.value;
     });
     document.getElementById('quote-attachment-remove').addEventListener('click', () => {
-        clearAttachment();
-        quoteForm.hidden = true;
-        quoteButton.focus();
+        const occupied = !occupiedDetails.disabled;
+        closeInquiry();
+        if (occupied) {
+            showStep('package');
+            occupiedButton.focus({ preventScroll: true });
+        } else {
+            quoteButton.focus();
+        }
     });
     quoteForm.addEventListener('reset', () => {
         estimateEmail.value = '';
-        clearAttachment();
+        attachment.hidden = occupiedDetails.disabled;
     });
 
     form.hidden = false;
