@@ -104,10 +104,13 @@
     background: #0A0A0A;
     color: #fff;
 }
+.estimate-summary > div:first-child { container-type: inline-size; }
 .estimate-total:not([hidden]) {
     display: block;
-    margin-top: .25rem;
-    font-size: clamp(1.75rem, 4vw, 3rem);
+    margin: .5rem 0;
+    font-size: clamp(1.75rem, 12cqi, 3.75rem);
+    font-weight: 700;
+    color: #F1DFC0;
     text-wrap: balance;
     line-height: 1.12;
 }
