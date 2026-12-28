@@ -60,6 +60,8 @@
         'Office / Den': [150, 200, 200],
     };
 
+    const luxuryBasement = [400, 450, 500];
+
     function getRange(type, size, duration, selectedRooms) {
         let rates = standard;
         if (type === 'detached') {
@@ -67,8 +69,11 @@
             rates = Number(size) <= 2000 ? detached : largeDetached;
         }
         const column = ['45', '60', '90'].indexOf(duration);
-        const extra = selectedPackage === 'Luxury' ? 50 : 0;
-        const base = selectedRooms.reduce((sum, room) => sum + rates[room.name][column] + extra, 0);
+        const luxury = selectedPackage === 'Luxury';
+        const base = selectedRooms.reduce((sum, room) => {
+            if (luxury && room.name === 'Basement sitting area') return sum + luxuryBasement[column];
+            return sum + rates[room.name][column] + (luxury ? 50 : 0);
+        }, 0);
         return `${currency.format(base)}–${currency.format(base + 150)}`;
     }
 
