@@ -51,7 +51,6 @@
     text-align: left;
 }
 .estimate-package:hover { border-color: #8B6E27; }
-.estimate-package-luxury { background: #0A0A0A; color: #fff; }
 .estimate-step-header {
     display: flex;
     flex-wrap: wrap;

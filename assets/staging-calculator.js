@@ -26,11 +26,11 @@
         'Family room': [400, 500, 550],
         'Dining room': [350, 500, 500],
         'Breakfast area': [200, 200, 200],
-        'Primary bedroom': [200, 350, 500],
-        'Bedroom 1': [175, 250, 300],
+        'Master bedroom': [200, 350, 500],
         'Bedroom 2': [175, 250, 300],
-        'Bedroom 3': [175, 200, 250],
+        'Bedroom 3': [175, 250, 300],
         'Bedroom 4': [175, 200, 250],
+        'Bedroom 5': [175, 200, 250],
         'Kitchen': [0, 0, 0],
         'Office / Den': [150, 150, 150],
         'Entryway': [0, 0, 0],
@@ -42,8 +42,8 @@
         'Living room': [450, 500, 600],
         'Family room': [450, 500, 500],
         'Dining room': [350, 400, 500],
-        'Bedroom 1': [175, 250, 350],
         'Bedroom 2': [175, 250, 350],
+        'Bedroom 3': [175, 250, 350],
         'Office / Den': [150, 150, 200],
     };
     const largeDetached = {
@@ -52,11 +52,11 @@
         'Family room': [450, 550, 550],
         'Dining room': [400, 400, 500],
         'Breakfast area': [100, 200, 200],
-        'Primary bedroom': [300, 350, 500],
-        'Bedroom 1': [150, 300, 350],
+        'Master bedroom': [300, 350, 500],
         'Bedroom 2': [150, 300, 350],
-        'Bedroom 3': [200, 200, 250],
+        'Bedroom 3': [150, 300, 350],
         'Bedroom 4': [200, 200, 250],
+        'Bedroom 5': [200, 200, 250],
         'Office / Den': [150, 200, 200],
     };
 
@@ -137,6 +137,7 @@
         document.getElementById('q-error').classList.add('hidden');
         attachment.hidden = false;
         quoteForm.hidden = false;
+        loadQuoteCaptcha();
         quoteForm.scrollIntoView({ block: 'start' });
         quoteForm.elements.fname.focus({ preventScroll: true });
     }

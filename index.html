@@ -147,16 +147,35 @@
         gtag('config', 'G-6JS2C5ST5K');
     </script>
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('assets/fonts/josefin-sans.woff2') format('woff2');
+            font-weight: 300 700;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Josefin Sans';
+            src: url('assets/fonts/josefin-sans-italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Cinzel';
+            src: url('assets/fonts/cinzel.woff2') format('woff2');
+            font-weight: 400 700;
+            font-display: swap;
+        }
+    </style>
 
     <!-- Tailwind (precompiled — replaces the render-blocking CDN runtime).
          Rebuild after changing classes in index.html: npm run build:css -->
     <link rel="stylesheet" href="/assets/tailwind.min.css">
     <link rel="stylesheet" href="assets/site-brand.css">
-    <link rel="stylesheet" href="assets/staging-calculator.css?v=f05dd90">
+    <link rel="stylesheet" href="assets/staging-calculator.css?v=259ce8f">
 
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -407,7 +426,7 @@
 
         <!-- Logo -->
         <a href="#home" class="brand-lockup cursor-pointer flex-shrink-0" aria-label="NH Home Staging &amp; Interior Design — home">
-            <img src="images/logos/nh-home-staging-white-compact.png" alt="" width="128" height="79">
+            <img src="images/logos/nh-home-staging-white-compact-256.webp" alt="" width="128" height="79">
             <span class="brand-caption">Home Staging &amp; Interior Design</span>
         </a>
 
@@ -468,26 +487,26 @@
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 w-full pt-32 pb-28">
         <div class="max-w-4xl">
-            <p class="label label-light mb-8 reveal">Toronto &amp; GTA's Trusted Home Staging Studio</p>
+            <p class="label label-light mb-8">Toronto &amp; GTA's Trusted Home Staging Studio</p>
 
-            <h1 class="font-heading text-white font-semibold leading-[1.02] tracking-[-0.02em] reveal d1"
+            <h1 class="font-heading text-white font-semibold leading-[1.02] tracking-[-0.02em]"
                 style="font-size: clamp(1.8rem, 8.5vw, 5.5rem);">
                 Home Staging<br>
                 <span class="text-white/25">&amp;</span> Interior Design
             </h1>
 
-            <p class="text-white/55 text-lg md:text-xl font-light leading-relaxed mt-8 max-w-2xl reveal d2">
+            <p class="text-white/55 text-lg md:text-xl font-light leading-relaxed mt-8 max-w-2xl">
                 Is your home just missing a <em class="text-white not-italic font-medium">Wow factor?</em>
                 Don't worry — we will help you out by giving a magical touch to your home interior.
                 Reliable, affordable, quality staging with quick turnaround — serving Toronto, Brampton &amp; the entire GTA.
             </p>
 
-            <div class="flex flex-col sm:flex-row gap-4 mt-12 reveal d3">
+            <div class="flex flex-col sm:flex-row gap-4 mt-12">
                 <a href="#staging-calculator" class="btn-dark px-9 py-4 text-[11px] tracking-[.2em] uppercase font-body text-center cursor-pointer">Get a Staging Estimate</a>
                 <a href="#services" class="btn-outline-light px-9 py-4 text-[11px] tracking-[.2em] uppercase font-body text-center cursor-pointer">Our Services</a>
             </div>
 
-            <div class="mt-20 flex items-center gap-4 reveal d4">
+            <div class="mt-20 flex items-center gap-4">
                 <div class="w-10 h-px bg-white/20"></div>
                 <span class="label label-light">Scroll to explore</span>
             </div>
@@ -497,7 +516,7 @@
     <!-- Stats bar -->
     <div class="absolute bottom-0 left-0 right-0 border-t border-white/8">
         <div class="max-w-7xl mx-auto px-4 md:px-8 py-6">
-            <div class="text-center reveal">
+            <div class="text-center">
                 <div class="font-heading text-white text-2xl md:text-3xl">5★</div>
                 <div class="label label-light mt-1.5">Client Rating</div>
             </div>
@@ -548,7 +567,13 @@
             <div class="reveal-right">
                 <div class="relative">
                     <div class="aspect-[4/3] flex items-end p-10 relative overflow-hidden">
-                        <img src="images/portfolio/home-staging/living-room-4.webp" alt="Beautifully staged living room by NH Home Staging in Toronto" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                        <img src="images/portfolio/home-staging/living-room-4-800.webp"
+                             srcset="images/portfolio/home-staging/living-room-4-480.webp 480w,
+                                     images/portfolio/home-staging/living-room-4-800.webp 800w,
+                                     images/portfolio/home-staging/living-room-4-1120.webp 1120w,
+                                     images/portfolio/home-staging/living-room-4.webp 1920w"
+                             sizes="(min-width: 1280px) 552px, (min-width: 1024px) calc(50vw - 88px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
+                             decoding="async" alt="Beautifully staged living room by NH Home Staging in Toronto" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10"></div>
                         <div class="relative z-10">
                             <div class="label label-light mb-3">Staged for Listing</div>
@@ -991,7 +1016,7 @@
                         <span class="font-heading text-xl font-semibold">Standard</span>
                         <span>Room-by-room pricing</span>
                     </button>
-                    <button type="button" class="estimate-package estimate-package-luxury" data-package="Luxury">
+                    <button type="button" class="estimate-package" data-package="Luxury">
                         <span class="font-heading text-xl font-semibold">Luxury</span>
                         <span>Premium vacant staging</span>
                     </button>
@@ -1204,7 +1229,7 @@
             <div class="md:col-span-2">
                 <div class="mb-6">
                     <div class="brand-lockup brand-lockup-footer">
-                        <img src="images/logos/nh-home-staging-white-compact.png" alt="NH" width="256" height="158" loading="lazy" decoding="async">
+                        <img src="images/logos/nh-home-staging-white-compact-256.webp" srcset="images/logos/nh-home-staging-white-compact-512.webp 2x" alt="NH" width="256" height="158" loading="lazy" decoding="async">
                         <span class="brand-caption">Home Staging &amp; Interior Design</span>
                     </div>
                 </div>
@@ -1464,7 +1489,7 @@ function sendChat() {
     msgs.appendChild(uBubble);
     msgs.scrollTop = msgs.scrollHeight;
 
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_CHAT_TEMPLATE, {
+    sendInquiryEmail(EMAILJS_CHAT_TEMPLATE, {
         from_name: name,
         phone: phone || '—',
         message: msg,
@@ -1585,7 +1610,7 @@ function handleQuote(e) {
     };
     if (captchaToken) params['g-recaptcha-response'] = captchaToken;
 
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_QUOTE_TEMPLATE, params)
+    sendInquiryEmail(EMAILJS_QUOTE_TEMPLATE, params)
         .then(() => {
             recordSend('quote');
             label.textContent = 'Sent';
@@ -1764,6 +1789,8 @@ var moodSlots = [
 ];
 
 setInterval(function() {
+    const bounds = document.getElementById('moodboard-grid').getBoundingClientRect();
+    if (document.hidden || bounds.bottom < 0 || bounds.top > window.innerHeight) return;
     var tiles = document.querySelectorAll('.mood-tile img');
     if (!tiles.length) return;
     var tileIdx = Math.floor(Math.random() * tiles.length);
@@ -1846,6 +1873,7 @@ function lbNext() {
     window.addEventListener('resize', resize);
 
     heroEl.addEventListener('mousemove', function(e) {
+        if (!pts.length) requestAnimationFrame(draw);
         var rect = heroEl.getBoundingClientRect();
         var mx = e.clientX - rect.left;
         var my = e.clientY - rect.top;
@@ -1867,6 +1895,7 @@ function lbNext() {
 
     /* Click burst */
     heroEl.addEventListener('click', function(e) {
+        if (!pts.length) requestAnimationFrame(draw);
         var rect = heroEl.getBoundingClientRect();
         var mx = e.clientX - rect.left;
         var my = e.clientY - rect.top;
@@ -1909,9 +1938,8 @@ function lbNext() {
             }
             return true;
         });
-        requestAnimationFrame(draw);
+        if (pts.length) requestAnimationFrame(draw);
     }
-    draw();
 })();
 
 /* ──────────────────────────────────────────
@@ -2099,30 +2127,57 @@ document.addEventListener('DOMContentLoaded', function() {
     <div id="lb-counter" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.4);font-size:11px;letter-spacing:.2em;font-family:'Josefin Sans',sans-serif;"></div>
 </div>
 
-<script src="assets/staging-calculator.js?v=62e6d8b" defer></script>
-<!-- EmailJS — sends the Quote form & Chat widget without a backend -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<!-- reCAPTCHA v2 — loaded only when RECAPTCHA_SITE_KEY is set -->
+<script src="assets/staging-calculator.js?v=af8c3de" defer></script>
 <script>
-(function(){
-    if (!RECAPTCHA_SITE_KEY || LOCAL_QUOTE_PREVIEW) return;
+let emailClient;
+async function sendInquiryEmail(template, params) {
+    if (!emailClient) {
+        emailClient = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+            script.onload = () => resolve(window.emailjs);
+            script.onerror = () => reject(new Error('Email service unavailable'));
+            document.head.appendChild(script);
+        }).then(client => {
+            client.init({ publicKey: EMAILJS_PUBLIC_KEY });
+            return client;
+        }).catch(error => {
+            emailClient = null;
+            throw error;
+        });
+    }
+    const client = await emailClient;
+    return client.send(EMAILJS_SERVICE_ID, template, params);
+}
+
+let captchaLoading = false;
+function loadQuoteCaptcha() {
+    if (!RECAPTCHA_SITE_KEY || LOCAL_QUOTE_PREVIEW || captchaLoading || window.qCaptchaWidgetId !== undefined) return;
+    captchaLoading = true;
+    const el = document.getElementById('q-captcha');
+    el.classList.remove('hidden');
+    el.style.minHeight = '78px';
+    el.textContent = 'Loading verification...';
     window.onRecaptchaLoad = function () {
-        const el = document.getElementById('q-captcha');
-        el.classList.remove('hidden');
+        el.replaceChildren();
         window.qCaptchaWidgetId = grecaptcha.render(el, {
             sitekey: RECAPTCHA_SITE_KEY,
             theme: 'dark',
         });
+        captchaLoading = false;
     };
-    const s = document.createElement('script');
-    s.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit';
-    s.async = true;
-    s.defer = true;
-    document.head.appendChild(s);
-})();
-</script>
-<script>
-    if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit';
+    script.onerror = () => {
+        captchaLoading = false;
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Verification failed to load. Try again';
+        retry.onclick = loadQuoteCaptcha;
+        el.replaceChildren(retry);
+    };
+    document.head.appendChild(script);
+}
 </script>
 
 </body>
