@@ -22,13 +22,13 @@
 
     // Standard CAD rates for 45, 60 and 90 days, respectively.
     const standard = {
-        'Living room': [450, 450, 550],
-        'Family room': [400, 450, 550],
-        'Dining room': [350, 400, 500],
+        'Living room': [450, 500, 550],
+        'Family room': [400, 500, 550],
+        'Dining room': [350, 500, 500],
         'Breakfast area': [200, 200, 200],
         'Primary bedroom': [200, 350, 500],
-        'Bedroom 1': [175, 200, 250],
-        'Bedroom 2': [175, 200, 250],
+        'Bedroom 1': [175, 250, 300],
+        'Bedroom 2': [175, 250, 300],
         'Bedroom 3': [175, 200, 250],
         'Bedroom 4': [175, 200, 250],
         'Kitchen': [0, 0, 0],
@@ -39,17 +39,25 @@
     };
     const detached = {
         ...standard,
-        'Living room': [450, 550, 550],
-        'Family room': [450, 550, 550],
+        'Living room': [450, 500, 600],
+        'Family room': [450, 500, 500],
+        'Dining room': [350, 400, 500],
+        'Bedroom 1': [175, 250, 350],
+        'Bedroom 2': [175, 250, 350],
+        'Office / Den': [150, 150, 200],
     };
     const largeDetached = {
         ...detached,
-        'Living room': [450, 550, 650],
-        'Bedroom 1': [200, 200, 250],
-        'Bedroom 2': [200, 200, 250],
+        'Living room': [500, 550, 650],
+        'Family room': [450, 550, 550],
+        'Dining room': [400, 400, 500],
+        'Breakfast area': [100, 200, 200],
+        'Primary bedroom': [300, 350, 500],
+        'Bedroom 1': [150, 300, 350],
+        'Bedroom 2': [150, 300, 350],
         'Bedroom 3': [200, 200, 250],
         'Bedroom 4': [200, 200, 250],
-        'Office / Den': [200, 200, 200],
+        'Office / Den': [150, 200, 200],
     };
 
     function getRange(type, size, duration, selectedRooms) {
@@ -59,7 +67,7 @@
             rates = Number(size) <= 2000 ? detached : largeDetached;
         }
         const column = ['45', '60', '90'].indexOf(duration);
-        const extra = selectedPackage === 'Luxury' ? 45 : 0;
+        const extra = selectedPackage === 'Luxury' ? 50 : 0;
         const base = selectedRooms.reduce((sum, room) => sum + rates[room.name][column] + extra, 0);
         return `${currency.format(base)}–${currency.format(base + 150)}`;
     }
