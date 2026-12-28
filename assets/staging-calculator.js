@@ -22,8 +22,8 @@
 
     // Standard CAD rates for 45, 60 and 90 days, respectively.
     const standard = {
-        'Living room': [400, 450, 500],
-        'Family room': [400, 450, 500],
+        'Living room': [450, 450, 550],
+        'Family room': [400, 450, 550],
         'Dining room': [350, 400, 500],
         'Breakfast area': [200, 200, 200],
         'Primary bedroom': [200, 350, 500],
@@ -39,8 +39,8 @@
     };
     const detached = {
         ...standard,
-        'Living room': [450, 500, 550],
-        'Family room': [450, 500, 550],
+        'Living room': [450, 550, 550],
+        'Family room': [450, 550, 550],
     };
     const largeDetached = {
         ...detached,
