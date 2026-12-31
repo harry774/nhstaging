@@ -1047,11 +1047,9 @@
                         <select id="estimate-size" name="property_size" class="estimate-field" required>
                             <option value="" disabled selected>Select square footage</option>
                             <option value="1000">Up to 1,000 sq. ft.</option>
-                            <option value="1500">1,001–1,500 sq. ft.</option>
-                            <option value="2000">1,501–2,000 sq. ft.</option>
-                            <option value="2500">2,001–2,500 sq. ft.</option>
-                            <option value="3000">2,501–3,000 sq. ft.</option>
-                            <option value="over3000">Above 3,000 sq. ft.</option>
+                            <option value="2000">1,001–2,000 sq. ft.</option>
+                            <option value="3000">2,001–3,000 sq. ft.</option>
+                            <option value="over3000">More than 3,000 sq. ft. — Personalised quote needed</option>
                         </select>
                     </div>
                     <div>
@@ -1104,8 +1102,16 @@
                 <p id="quote-attachment-details"></p>
                 <button type="button" id="quote-attachment-remove">Back to Estimate</button>
             </div>
-            <fieldset id="occupied-details" class="mb-4" disabled hidden>
-                <legend class="label label-light mb-4">Occupied staging</legend>
+            <fieldset id="inquiry-property" class="mb-4" disabled hidden>
+                <legend class="label label-light mb-4">Property details</legend>
+                <div id="occupancy-field" class="mb-4" hidden>
+                    <label for="q-occupancy" class="label label-light block mb-2">Vacant or occupied? *</label>
+                    <select id="q-occupancy" name="occupancy" class="field" required disabled>
+                        <option value="" disabled selected>Select occupancy</option>
+                        <option value="Vacant">Vacant</option>
+                        <option value="Occupied">Occupied</option>
+                    </select>
+                </div>
                 <div class="mb-4">
                     <label for="q-address" class="label label-light block mb-2">Property Address *</label>
                     <input type="text" id="q-address" name="property_address" required autocomplete="street-address" class="field" placeholder="Street address, unit, city and postal code">
@@ -1543,9 +1549,10 @@ function handleQuote(e) {
         return;
     }
 
-    const occupied = !document.getElementById('occupied-details').disabled;
-    const missingDetails = occupied
-        ? !form.property_address.value.trim() || !form.message.value.trim()
+    const custom = form.dataset.mode === 'custom';
+    const occupied = form.dataset.mode === 'occupied';
+    const missingDetails = custom || occupied
+        ? !form.property_address.value.trim() || (occupied && !form.message.value.trim()) || (custom && !form.phone.value.trim())
         : !form.staging_estimate.value;
     if (!form.fname.value.trim() || !form.lname.value.trim() || missingDetails || !form.checkValidity()) {
         form.reportValidity();
@@ -1587,13 +1594,18 @@ function handleQuote(e) {
     const submitText = label.textContent;
     label.textContent = 'Sending…';
 
-    const inquiry = occupied ? [
-        'Occupied staging inquiry',
+    const inquiry = custom || occupied ? [
+        custom ? 'Personalised quote needed (over 3,000 sq. ft.)' : 'Occupied staging inquiry',
+        ...(custom ? [
+            `Package selected: ${form.dataset.package}`,
+            `Occupancy: ${form.occupancy.value}`,
+            `Phone: ${form.phone.value.trim()}`,
+        ] : []),
         `Property address: ${form.property_address.value.trim()}`,
         `Property type: ${form.property_type.selectedOptions[0].textContent}`,
         `Property size: ${form.square_footage.value} sq. ft.`,
-        `Requirements: ${form.message.value.trim()}`,
-    ].join('\n') : [form.staging_estimate.value, form.message.value.trim()].filter(Boolean).join('\n\n');
+        form.message.value.trim() && `Requirements: ${form.message.value.trim()}`,
+    ].filter(Boolean).join('\n') : [form.staging_estimate.value, form.message.value.trim()].filter(Boolean).join('\n\n');
     const params = {
         from_name: `${form.fname.value.trim()} ${form.lname.value.trim()}`.trim(),
         first_name: form.fname.value.trim(),
@@ -2127,7 +2139,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div id="lb-counter" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.4);font-size:11px;letter-spacing:.2em;font-family:'Josefin Sans',sans-serif;"></div>
 </div>
 
-<script src="assets/staging-calculator.js?v=2fc0690" defer></script>
+<script src="assets/staging-calculator.js?v=cea9760" defer></script>
 <script>
 let emailClient;
 async function sendInquiryEmail(template, params) {
