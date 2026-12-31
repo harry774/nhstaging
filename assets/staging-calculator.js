@@ -189,6 +189,7 @@
         ];
         estimate = { propertyType: propertyType.value, fields, price, date };
         renderEstimate(fields, price);
+        window.gtag?.('event', 'staging_estimate_shown');
     });
 
     quoteButton.addEventListener('click', () => {
