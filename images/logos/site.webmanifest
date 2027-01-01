@@ -1,6 +1,6 @@
 {
-  "name": "NH Home Staging & Renovations",
-  "short_name": "NH",
+  "name": "NH Home Staging",
+  "short_name": "NH Home Staging",
   "icons": [
     { "src": "/images/logos/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/images/logos/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }

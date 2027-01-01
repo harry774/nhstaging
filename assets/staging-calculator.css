@@ -1,4 +1,4 @@
-#staging-calculator, #staging-estimator, #quote-form { scroll-margin-top: 7rem; }
+#staging-estimator, #quote-form { scroll-margin-top: 7rem; }
 
 .estimate-form { max-width: 62rem; }
 .estimate-form[hidden], .estimate-panel[hidden] { display: none; }
@@ -71,7 +71,10 @@
     color: #292621;
     font-weight: 600;
 }
+.estimate-details > * { min-width: 0; }
 .estimate-field {
+    box-sizing: border-box;
+    max-width: 100%;
     width: 100%;
     min-width: 0;
     min-height: 3rem;

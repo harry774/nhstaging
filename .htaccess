@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Send both versions of the old URL directly to the current guide.
+RewriteRule ^blog/toronto-home-staging-trends-2025\.html$ https://nhhomestaging.ca/blog/toronto-home-staging-trends-2026.html [R=301,L]
+
+# Cloudflare may terminate TLS before forwarding to the origin.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?nhhomestaging\.ca(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC,OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} ^$
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+RewriteRule ^ https://nhhomestaging.ca%{REQUEST_URI} [R=301,L]

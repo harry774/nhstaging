@@ -1,8 +1,6 @@
 .brand-lockup {
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
-    gap: .25rem;
     max-width: 100%;
     color: #fff;
 }
@@ -13,17 +11,4 @@
     height: auto;
 }
 
-.brand-caption {
-    font-family: 'Josefin Sans', 'Century Gothic', sans-serif;
-    font-size: .5rem;
-    font-weight: 300;
-    line-height: 1.4;
-    letter-spacing: .31em;
-    text-align: center;
-    text-transform: uppercase;
-}
-
 .brand-lockup-footer img { mix-blend-mode: lighten; }
-.brand-lockup-footer .brand-caption {
-    font-size: clamp(.62rem, 3vw, .72rem);
-}
