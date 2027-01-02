@@ -75,8 +75,13 @@ body:not(.below-hero) :is(#chat-btn,#chat-bubble):not(:has(+ .chat-visible)) { v
 .service-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1); transition: filter .45s; }
 .service-card > img, .accessory-photo { margin-bottom: 24px; }
 .accessory-photo { overflow: hidden; }
-/* Level the artwork and tray without rotating the card or exposing the corners. */
-.accessory-photo img { display: block; transform: rotate(1.4deg) scale(1.04); }
+/* Correct the photo's tilt in every view, independently of the gallery hover zoom. */
+img[src$="/living-room-floral-vignette.webp"] {
+    display: block;
+    rotate: 1.75deg;
+    scale: 1.05;
+}
+.lightbox-photo { overflow: hidden; }
 .service-card:hover img, .service-card:focus-within img { filter: none; }
 .service-card:hover { box-shadow: none; }
 .service-card::after { display: none; }
@@ -200,7 +205,7 @@ body{--edge:5vw;--serif:Italiana,serif;background:white;--size:6.25vw;--tracking
 @media(max-width:760px){
     .hero-copy{order:-1}
     .drawn{width:100%}
-    #home .script-title{height:13.6vw;width:auto!important;margin:auto;stroke-width:.65}
+    #home .script-title{height:13vw;width:auto!important;margin:auto;stroke-width:.65}
     #home .script-title+.script-title{margin-top:1%}
 }
 
