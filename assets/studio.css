@@ -72,7 +72,11 @@ body:not(.below-hero) :is(#chat-btn,#chat-bubble):not(:has(+ .chat-visible)) { v
 #services > div, #portfolio > div { max-width: none; padding: 0; }
 .studio-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 38px; }
 .service-list { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.65vw; }
-.service-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1); transition: filter .45s; margin-bottom: 24px; }
+.service-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1); transition: filter .45s; }
+.service-card > img, .accessory-photo { margin-bottom: 24px; }
+.accessory-photo { overflow: hidden; }
+/* Level the artwork and tray without rotating the card or exposing the corners. */
+.accessory-photo img { display: block; transform: rotate(1.4deg) scale(1.04); }
 .service-card:hover img, .service-card:focus-within img { filter: none; }
 .service-card:hover { box-shadow: none; }
 .service-card::after { display: none; }
@@ -90,6 +94,7 @@ body:not(.below-hero) :is(#chat-btn,#chat-bubble):not(:has(+ .chat-visible)) { v
     .mobile-estimate { margin-left: auto; margin-right: 28px; }
     .service-list { grid-template-columns: repeat(2,1fr); gap: 40px 20px; }
     .service-card img { aspect-ratio: 1.25; }
+    .accessory-photo img { object-position: center 88%; }
 }
 @media (min-width:1220px) { .mobile-estimate { display: none; } }
 @media (max-width:760px) {
@@ -113,7 +118,8 @@ body:not(.below-hero) :is(#chat-btn,#chat-bubble):not(:has(+ .chat-visible)) { v
     .explore { font-size: 0; }
     .studio-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
     .service-list { gap: 28px 16px; }
-    .service-card img { margin-bottom: 16px; aspect-ratio: .84; }
+    .service-card > img, .accessory-photo { margin-bottom: 16px; }
+    .service-card img { aspect-ratio: .84; }
     .service-card p { font-size: 14px; }
     .section .service-card h3 { font-size: 1.5rem; }
     #portfolio-grid { grid-template-columns: repeat(2,1fr); gap: 8px; }
