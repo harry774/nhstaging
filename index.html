@@ -209,7 +209,6 @@
             .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
             .divider, .draw, .price-num { transform: none !important; }
             .blog-card .blog-thumb { clip-path: none !important; }
-            .tcard .star-row svg { opacity: 1 !important; transform: none !important; }
             *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
 
@@ -329,22 +328,33 @@
         .mood-tile { background: linear-gradient(135deg, var(--a), var(--b)); }
 
         /* ── Testimonial ── */
-        .tcard { background: #fff; border: 1px solid #EDEDED; position: relative; transition: border-color .35s ease; }
-        .tcard:hover { border-color: #0A0A0A; }
-        .tcard::before {
-            content: '\201C'; font-family: 'Cinzel', serif; position: absolute;
-            top: 14px; right: 22px; font-size: 64px; line-height: 1;
-            color: rgba(10,10,10,.05); transition: color .4s ease; pointer-events: none;
+        /* Google reviews and real estate partners */
+        .reviews { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 42px; }
+        .client-review { grid-column: span 2; padding: clamp(24px, 2.3vw, 36px); background: white; border: 1px solid #e6e1d8; }
+        .client-review:nth-child(-n+2) { grid-column: span 3; }
+        .client-review::before { content: '“'; float: right; font: 60px/1 Georgia, serif; color: #b49763; height: 36px; }
+        .client-review h3 { font-size: 1.17rem; font-weight: 600; }
+        .client-review h3 span { font: .85rem Arial, sans-serif; color: #88682f; }
+        .review-company { color: #716657; font-size: .92rem; }
+        .client-review blockquote { margin-top: 18px; line-height: 1.6; color: #414039; }
+        .client-review details { margin-top: 12px; }
+        .client-review details p { margin-top: 14px; }
+        .client-review summary { cursor: pointer; color: #725628; font-weight: 600; width: fit-content; }
+        .client-review summary span:last-child, .client-review details[open] summary span:first-child { display: none; }
+        .client-review details[open] summary span:last-child { display: inline; }
+        .client-review a:hover, .client-review summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .review-partners { margin-top: 52px; text-align: center; }
+        .review-partners h3 { font-size: 1.65rem; font-weight: 600; }
+        .realty-logos { display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; background: white; padding: 20px; margin-top: 20px; gap: 20px; }
+        .realty-logos img { width: 100%; max-width: 180px; height: 88px; object-fit: contain; margin: auto; }
+        .realty-logos img:first-child { max-width: 240px; }
+        .realty-logos img:nth-child(3) { max-width: 150px; }
+        .realty-logos img:last-child { filter: brightness(0); }
+        @media (max-width: 900px) {
+            .reviews { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+            .realty-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; gap: 8px 20px; }
+            .realty-logos img { height: 66px; }
         }
-        .tcard:hover::before { color: rgba(212,175,55,.4); }
-        /* Stars draw in one by one on reveal */
-        .tcard .star-row svg { opacity: 0; transform: scale(.4); transition: opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1); }
-        .tcard.visible .star-row svg { opacity: 1; transform: scale(1); }
-        .tcard.visible .star-row svg:nth-child(1) { transition-delay: .05s; }
-        .tcard.visible .star-row svg:nth-child(2) { transition-delay: .13s; }
-        .tcard.visible .star-row svg:nth-child(3) { transition-delay: .21s; }
-        .tcard.visible .star-row svg:nth-child(4) { transition-delay: .29s; }
-        .tcard.visible .star-row svg:nth-child(5) { transition-delay: .37s; }
 
         /* ── Notification bubble ── */
         #chat-bubble { transition: opacity .35s ease, transform .35s ease; }
@@ -818,78 +828,63 @@
 <!-- ═══════════════════════════════════════════════
      TESTIMONIALS
 ═══════════════════════════════════════════════ -->
-<section id="testimonials" class="section bg-linen">
+<section id="testimonials" class="section bg-linen" aria-labelledby="review-title">
     <div class="max-w-7xl mx-auto px-4 md:px-8">
-
-        <div class="text-center mb-16 reveal">
-            <p class="label mb-4">Client Stories</p>
-            <h2 class="font-heading text-4xl md:text-5xl font-semibold">What Clients Say</h2>
-            <div class="flex justify-center mt-5"><div class="divider text-ink"></div></div>
+        <div class="text-center">
+            <p class="label mb-4">Google Reviews</p>
+            <h2 id="review-title" class="font-heading text-4xl md:text-5xl font-semibold">What Clients Say</h2>
         </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-            <!-- T1 -->
-            <div class="tcard p-8 reveal d1">
-                <div class="star-row flex gap-0.5 mb-6" aria-label="5 stars">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <p class="text-stone text-sm leading-relaxed mb-7 italic">"[NH Home Staging] transformed our condo completely. We listed on a Friday and had 3 offers by Monday — sold $40K over asking. The team's attention to detail is incredible."</p>
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-heading text-sm font-medium">SM</span></div>
-                    <div><div class="font-heading text-sm font-medium">Sarah M.</div><div class="text-stone text-xs">North York, Toronto</div></div>
-                </div>
-            </div>
-            <!-- T3 -->
-            <div class="tcard p-8 reveal d3">
-                <div class="star-row flex gap-0.5 mb-6" aria-label="5 stars">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <p class="text-stone text-sm leading-relaxed mb-7 italic">"The mood board consultation was eye-opening. They redesigned my living room with accent pieces and new wallpaper — no demolition needed. It feels like a brand new home!"</p>
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-heading text-sm font-medium">AP</span></div>
-                    <div><div class="font-heading text-sm font-medium">Anika P.</div><div class="text-stone text-xs">Homeowner, Brampton</div></div>
-                </div>
-            </div>
-            <!-- T4 -->
-            <div class="tcard p-8 reveal">
-                <div class="star-row flex gap-0.5 mb-6" aria-label="5 stars">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <p class="text-stone text-sm leading-relaxed mb-7 italic">"I used [NH Home Staging] for my AirBnB renovation. Beautiful accent furniture and art that fits the space perfectly. My booking rate went up by 40%. Absolutely worth every penny."</p>
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-heading text-sm font-medium">RJ</span></div>
-                    <div><div class="font-heading text-sm font-medium">Raj J.</div><div class="text-stone text-xs">AirBnB Host, Toronto</div></div>
-                </div>
-            </div>
-            <!-- T5 -->
-            <div class="tcard p-8 reveal d1">
-                <div class="star-row flex gap-0.5 mb-6" aria-label="5 stars">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#0A0A0A" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <p class="text-stone text-sm leading-relaxed mb-7 italic">"Professional, quick, results speak for themselves. My semi-detached in Scarborough was staged beautifully. The staging fee paid for itself tenfold — sold well over asking price."</p>
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-heading text-sm font-medium">LC</span></div>
-                    <div><div class="font-heading text-sm font-medium">Linda C.</div><div class="text-stone text-xs">Homeowner, Scarborough</div></div>
-                </div>
+        <div class="reviews">
+            <article class="client-review">
+                <h3><a href="https://www.google.com/maps/contrib/102646342162855656445/reviews?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Jamal Ramong on Google Maps (opens in a new tab)">Jamal Ramong <span aria-hidden="true">↗</span></a></h3>
+                <p class="review-company">RE/MAX Your Community Realty</p>
+                <blockquote>
+                    <p>I recently worked with NH Home Staging for one of my property listings, and they did an amazing job at affordable cost! The team was professional &amp; creative. I also love that they offer a refresh service during the staging period to keep everything looking its best. Highly recommended!</p>
+                </blockquote>
+            </article>
+            <article class="client-review">
+                <h3><a href="https://www.google.com/maps/contrib/116780868149609317524/reviews?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Andrew Y. Wong on Google Maps (opens in a new tab)">Andrew Y. Wong <span aria-hidden="true">↗</span></a></h3>
+                <p class="review-company">Power 7 Realty</p>
+                <blockquote>
+                    <p>As a listing agent, I’ve had the opportunity to work with NH Home Staging Service closely, and they are consistently on point from start to finish.</p>
+                    <details>
+                        <summary><span>Read full review</span><span>Show less</span></summary>
+                        <p>They always arrive early, are extremely professional, and take the time to understand how to best highlight each home’s unique features. Their staging is modern, stylish, and up to date with current market trends, which makes a noticeable difference in how a property presents both online and in person.</p>
+                        <p>What I also really appreciate is their ability to create a high-end look while remaining very competitive with their pricing. They understand that staging is an investment for sellers, and they deliver excellent value without compromising on quality.</p>
+                        <p>Reliable, punctual, stylish, and easy to work with- NH Home Staging Service is definitely a staging company I’m happy to recommend to my clients and fellow real estate professionals.</p>
+                    </details>
+                </blockquote>
+            </article>
+            <article class="client-review">
+                <h3><a href="https://www.google.com/maps/contrib/110328441275938870222/reviews?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Paul Lee on Google Maps (opens in a new tab)">Paul Lee <span aria-hidden="true">↗</span></a></h3>
+                <p class="review-company">Royal LePage</p>
+                <blockquote>
+                    <p>great service, responsive, professional - happy with the results. thank you!!</p>
+                </blockquote>
+            </article>
+            <article class="client-review">
+                <h3><a href="https://www.google.com/maps/contrib/114054994346905469238/reviews?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Yathi M on Google Maps (opens in a new tab)">Yathi M <span aria-hidden="true">↗</span></a></h3>
+                <p class="review-company">Bespoke Real Estate Team</p>
+                <blockquote>
+                    <p>NH was very accommodating and went above and beyond to help me. I will be using their staging services again as they are serious about the work!</p>
+                </blockquote>
+            </article>
+            <article class="client-review">
+                <h3><a href="https://www.google.com/maps/contrib/107318196168111430489/reviews?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Syed Shahrukh Naqvi on Google Maps (opens in a new tab)">Syed Shahrukh Naqvi <span aria-hidden="true">↗</span></a></h3>
+                <blockquote>
+                    <p>NH Home staging did a great job staging my house for sale. They were professional, helpful, and paid great attention to detail. The house looked amazing! Highly recommend their service.</p>
+                </blockquote>
+            </article>
+        </div>
+        <div class="review-partners">
+            <h3 class="font-heading">Our Partners</h3>
+            <div class="realty-logos">
+                <img src="images/partners/community.png" alt="RE/MAX Your Community Realty" loading="lazy" decoding="async">
+                <img src="images/partners/power7.png" alt="Power 7 Realty" loading="lazy" decoding="async">
+                <img src="images/partners/royal-lepage.svg" alt="Royal LePage" loading="lazy" decoding="async">
+                <img src="images/partners/bespoke.png" alt="Bespoke Real Estate Team" loading="lazy" decoding="async">
             </div>
         </div>
-
     </div>
 </section>
 
