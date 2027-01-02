@@ -145,7 +145,7 @@
     </script>
 
     <link rel="preload" href="assets/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         @font-face {
             font-family: 'Josefin Sans';
@@ -170,7 +170,7 @@
 
     <!-- Tailwind (precompiled — replaces the render-blocking CDN runtime).
          Rebuild after changing classes in index.html: npm run build:css -->
-    <link rel="stylesheet" href="/assets/tailwind.min.css">
+    <link rel="stylesheet" href="assets/tailwind.min.css">
     <link rel="stylesheet" href="assets/site-brand.css?v=20270101">
     <link rel="stylesheet" href="assets/staging-calculator.css?v=20270101">
 
@@ -221,18 +221,6 @@
             .site-nav-mobile { display: none; }
         }
 
-        /* ── Hero ── */
-        .hero-grid-bg {
-            background-image:
-                linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-            background-size: 60px 60px;
-        }
-        @keyframes heroLine { 0%,100% { opacity:.04; } 50% { opacity:.12; } }
-        .hero-line { animation: heroLine 6s ease-in-out infinite; }
-        .hero-line-2 { animation: heroLine 6s ease-in-out infinite 2s; }
-
-        /* ── Typography helpers ── */
         .label { font-family: 'Josefin Sans', sans-serif; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: #6B6B6B; }
         .label-light { color: rgba(255,255,255,.55); }
         .divider { width: 36px; height: 1px; background: currentColor; opacity: .25; transform: scaleX(0); transform-origin: center; transition: transform .9s cubic-bezier(.22,1,.36,1) .2s; }
@@ -283,12 +271,6 @@
         .portfolio-item .p-overlay { opacity: 0; transition: opacity .28s ease; }
         .portfolio-item:hover .p-overlay { opacity: 1; }
 
-        /* ── Marquee ── */
-        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .marquee-inner { animation: marquee 28s linear infinite; display: inline-flex; white-space: nowrap; }
-        .marquee-wrap:hover .marquee-inner { animation-play-state: paused; }
-
-        /* ── Mobile menu ── */
         #mobile-menu { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s ease, opacity .3s ease; }
         #mobile-menu.open { max-height: 500px; opacity: 1; }
 
@@ -421,6 +403,7 @@
         #lb-img { transition: opacity 0.25s ease; max-width: 92vw; max-height: 85vh; object-fit: contain; }
         #lb-img.lb-loading { opacity: 0; }
     </style>
+    <link rel="stylesheet" href="assets/studio.css">
 </head>
 
 <body class="bg-warm-white text-ink font-body">
@@ -432,24 +415,29 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between">
 
         <!-- Logo -->
+        <svg width="0" height="0" class="absolute" aria-hidden="true">
+            <filter id="white-brand" color-interpolation-filters="sRGB">
+                <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.04 0 0 0 -.04"/>
+            </filter>
+        </svg>
         <a href="#home" class="brand-lockup cursor-pointer flex-shrink-0" aria-label="NH Home Staging — home">
-            <img src="images/logos/nh-home-staging-white-compact-256.webp" alt="" width="128" height="79">
+            <img src="images/logos/nh-home-staging-white-compact-256.webp" alt="" width="128" height="79" style="filter:url(#white-brand)">
         </a>
 
         <!-- Desktop nav -->
         <div class="site-nav-desktop items-center gap-7">
-            <a href="#home"         class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Home</a>
             <a href="#services"     class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Services</a>
             <a href="#portfolio"    class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Portfolio</a>
             <a href="#moodboards"   class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Mood Boards</a>
-            <a href="#testimonials" class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Testimonials</a>
+            <a href="#testimonials" class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Reviews</a>
             <a href="#blog"         class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Blog</a>
-            <a href="#staging-calculator" class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Quote Calculator</a>
+            <a href="#staging-calculator" class="text-white/75 hover:text-white text-[11px] tracking-[.18em] uppercase transition-colors duration-200 ul-link cursor-pointer">Calculator</a>
             <a href="#contact"      class="btn-dark px-5 py-2.5 text-[11px] tracking-[.18em] uppercase font-body cursor-pointer">Contact Us</a>
         </div>
+        <a class="mobile-estimate m-link" href="#contact">Contact us</a>
 
         <!-- Mobile hamburger -->
-        <button id="menu-btn" class="site-nav-mobile text-white cursor-pointer p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
+        <button id="menu-btn" aria-controls="mobile-menu" class="site-nav-mobile text-white cursor-pointer p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
             <svg id="icon-open"  width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             <svg id="icon-close" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" class="hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -462,9 +450,9 @@
             <a href="#services"     class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Services</a>
             <a href="#portfolio"    class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Portfolio</a>
             <a href="#moodboards"   class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Mood Boards</a>
-            <a href="#testimonials" class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Testimonials</a>
+            <a href="#testimonials" class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Reviews</a>
             <a href="#blog"         class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Blog</a>
-            <a href="#staging-calculator" class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Quote Calculator</a>
+            <a href="#staging-calculator" class="m-link text-white/80 hover:text-white text-sm tracking-[.15em] uppercase py-3 border-b border-white/8 cursor-pointer transition-colors">Calculator</a>
             <a href="#contact"      class="m-link text-white text-sm tracking-[.15em] uppercase py-4 cursor-pointer transition-colors">Contact Us →</a>
         </div>
     </div>
@@ -474,101 +462,93 @@
 <!-- ═══════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════ -->
-<section id="home" class="relative min-h-screen bg-ink flex items-center overflow-hidden">
-
-    <!-- Cursor particle canvas -->
-    <canvas id="cursor-canvas" class="absolute inset-0 pointer-events-none" style="z-index:5;"></canvas>
-
-    <!-- Grid bg -->
-    <div class="absolute inset-0 hero-grid-bg"></div>
-
-    <!-- Animated vertical lines -->
-    <div class="absolute top-0 left-[22%] w-px h-full bg-gradient-to-b from-transparent via-white/8 to-transparent hero-line"></div>
-    <div class="absolute top-0 right-[22%] w-px h-full bg-gradient-to-b from-transparent via-white/8 to-transparent hero-line-2"></div>
-
-    <!-- Large BG text -->
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-        <span class="font-heading text-[18vw] font-bold text-white/[.025] leading-none tracking-tight whitespace-nowrap">STAGING</span>
-    </div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 w-full pt-32 pb-28">
-        <div class="max-w-4xl">
-            <p class="label label-light mb-8">Toronto &amp; GTA's Trusted Home Staging Studio</p>
-
-            <h1 class="font-heading text-white font-semibold leading-[1.02] tracking-[-0.02em]"
-                style="font-size: clamp(1.8rem, 8.5vw, 5.5rem);">
-                Home Staging<br>
-                <span class="text-white/25">&amp;</span> Interior Design
-            </h1>
-
-            <p class="text-white/55 text-lg md:text-xl font-light leading-relaxed mt-8 max-w-2xl">
-                Is your home just missing a <em class="text-white not-italic font-medium">Wow factor?</em>
-                Don't worry — we will help you out by giving a magical touch to your home interior.
-                Reliable, affordable, quality staging with quick turnaround — serving Toronto, Brampton &amp; the entire GTA.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 mt-12">
-                <a href="#staging-calculator" class="btn-dark px-9 py-4 text-[11px] tracking-[.2em] uppercase font-body text-center cursor-pointer">Get a Staging Estimate</a>
-                <a href="#services" class="btn-outline-light px-9 py-4 text-[11px] tracking-[.2em] uppercase font-body text-center cursor-pointer">Our Services</a>
-            </div>
-
-            <div class="mt-20 flex items-center gap-4">
-                <div class="w-10 h-px bg-white/20"></div>
-                <span class="label label-light">Scroll to explore</span>
-            </div>
+<section id="home" aria-labelledby="hero-title">
+    <img id="feature-image" src="images/portfolio/enhanced/entryway.webp" alt="Wood console table with a patterned white ottoman beneath a window beside a round mirror" fetchpriority="high">
+    <div class="hero-copy">
+        <p class="studio-kicker">Toronto &amp; Greater Toronto Area</p>
+        <h1 id="hero-title"><span class="drawn"><svg class="script-title" aria-hidden="true" viewBox="0 0 755 139" style="width:75.5%"><path fill-rule="evenodd" transform="translate(2 2)" d="M3 0H10V48H74V0H81V100H74V49H10V100H3Z"/><path fill-rule="evenodd" transform="translate(88 2)" d="M38 31C86 31 86 101 38 101C-10 101 -10 31 38 31ZM38 31.8C-1 31.8 -1 100.2 38 100.2C77 100.2 77 31.8 38 31.8Z"/><path fill-rule="evenodd" transform="translate(165 2)" d="M3 32H9V52C14 40 23 31 35 31C48 31 53 38 54 52C59 39 68 31 80 31C93 31 99 39 99 55V100H93V55C93 40 90 32 79 32C67 32 58 44 54 55V100H48V55C48 40 45 32 34 32C22 32 13 44 9 55V100H3Z"/><path fill-rule="evenodd" transform="translate(268 2)" d="M66 79C63 92 53 101 36 101C-10 101 -10 31 37 31C57 31 66 42 66 52C66 62 58 63 40 63H16C10 63 8 67 9 76C11 90 20 100.2 36 100.2C54 100.2 60 91 60 80C60 74 67 73 66 79ZM8.5 66Q10 62 17 62H40C54 62 60 61 60 52C60 41 53 31.8 37 31.8C19 31.8 8.5 45 8.5 66Z"/><path fill-rule="evenodd" transform="translate(358 2)" d="M66 2L63 22C60 7 51 0 35 0C18 0 8 8 8 20C8 49 71 31 71 72C71 89 58 101 36 101C19 101 4 93 2 80C1 73 8 73 8 80C9 92 18 100 36 100C56 100 67 89 67 76C67 42 4 60 4 24C4 8 16 -1 35 -1C53 -1 61 11 66 2Z"/><path fill-rule="evenodd" transform="translate(433 2)" d="M3 7H9V32C11 30 13 30 17 30H33V30.8H17C11 30.8 9 32 9 37V78Q9 100 21 100C28 100 31 95 33 90L34 90C31 98 27 101 21 101Q3 101 3 78Z"/><path fill-rule="evenodd" transform="translate(468 2)" d="M6 46C9 36 18 31 32 31C50 31 57 40 57 55V100H51V81Q42 101 22 101C-4 101 -6 70 22 65C43 61 51 62 51 51Q51 31.8 32 31.8C19 31.8 13 37 12 47C12 53 4 53 6 46ZM51 56C48 62 42 62 25 65C1 69 4 100 23 100C35 100 47 90 51 78Z"/><path fill-rule="evenodd" transform="translate(530 2)" d="M62 32H68V97C68 121 56 134 34 134C20 134 9 128 6 119C5 114 11 113 12 119Q16 133 34 133C53 133 62 121 62 97V81Q54 101 34 101C-9 101 -9 31 34 31Q54 31 62 51ZM62 54C58 42 49 31.8 34 31.8C-1 31.8 -1 100.2 34 100.2Q54 100.2 62 78Z"/><path fill-rule="evenodd" transform="translate(605 2)" d="M7 25L11 29L7 33L3 29ZM4 36H10V100H4Z"/><path fill-rule="evenodd" transform="translate(620 2)" d="M3 32H9V53C14 40 24 31 36 31C50 31 56 39 56 55V100H50V55C50 40 46 32 35 32C23 32 13 44 9 56V100H3Z"/><path fill-rule="evenodd" transform="translate(680 2)" d="M62 32H68V97C68 121 56 134 34 134C20 134 9 128 6 119C5 114 11 113 12 119Q16 133 34 133C53 133 62 121 62 97V81Q54 101 34 101C-9 101 -9 31 34 31Q54 31 62 51ZM62 54C58 42 49 31.8 34 31.8C-1 31.8 -1 100.2 34 100.2Q54 100.2 62 78Z"/></svg><svg class="script-title" aria-hidden="true" viewBox="0 0 853 139" style="width:85.3%"><path fill-rule="evenodd" transform="translate(2 2)" d="M86 39Q72 39 65 57Q58 75 49 85C60 95 66 99 73 99Q81 99 86 92L87 93Q82 101 72 101C63 101 55 99 45 89C22 113 2 98 2 80C2 65 11 57 23 50C3 24 14 5 33 5C54 5 61 31 30 48L48 84Q59 71 64 56Q69 38 86 38ZM29 47C53 33 49 6 33 6C18 6 16 26 29 47ZM24 51Q9 60 9 80C9 96 23 110 44 88Z"/><path fill-rule="evenodd" transform="translate(112 2)" d="M3 0H10V100H3Z"/><path fill-rule="evenodd" transform="translate(127 2)" d="M3 32H9V53C14 40 24 31 36 31C50 31 56 39 56 55V100H50V55C50 40 46 32 35 32C23 32 13 44 9 56V100H3Z"/><path fill-rule="evenodd" transform="translate(187 2)" d="M3 7H9V32C11 30 13 30 17 30H33V30.8H17C11 30.8 9 32 9 37V78Q9 100 21 100C28 100 31 95 33 90L34 90C31 98 27 101 21 101Q3 101 3 78Z"/><path fill-rule="evenodd" transform="translate(222 2)" d="M66 79C63 92 53 101 36 101C-10 101 -10 31 37 31C57 31 66 42 66 52C66 62 58 63 40 63H16C10 63 8 67 9 76C11 90 20 100.2 36 100.2C54 100.2 60 91 60 80C60 74 67 73 66 79ZM8.5 66Q10 62 17 62H40C54 62 60 61 60 52C60 41 53 31.8 37 31.8C19 31.8 8.5 45 8.5 66Z"/><path fill-rule="evenodd" transform="translate(291 2)" d="M3 32H9V54C14 39 23 31 34 31C44 31 42 38 37 37C27 32 15 39 9 57V100H3Z"/><path fill-rule="evenodd" transform="translate(334 2)" d="M7 25L11 29L7 33L3 29ZM4 36H10V100H4Z"/><path fill-rule="evenodd" transform="translate(349 2)" d="M38 31C86 31 86 101 38 101C-10 101 -10 31 38 31ZM38 31.8C-1 31.8 -1 100.2 38 100.2C77 100.2 77 31.8 38 31.8Z"/><path fill-rule="evenodd" transform="translate(426 2)" d="M3 32H9V54C14 39 23 31 34 31C44 31 42 38 37 37C27 32 15 39 9 57V100H3Z"/><path fill-rule="evenodd" transform="translate(490 2)" d="M3 0H35C103 0 103 100 35 100H3ZM10 1V99H35C94 99 94 1 35 1Z"/><path fill-rule="evenodd" transform="translate(579 2)" d="M66 79C63 92 53 101 36 101C-10 101 -10 31 37 31C57 31 66 42 66 52C66 62 58 63 40 63H16C10 63 8 67 9 76C11 90 20 100.2 36 100.2C54 100.2 60 91 60 80C60 74 67 73 66 79ZM8.5 66Q10 62 17 62H40C54 62 60 61 60 52C60 41 53 31.8 37 31.8C19 31.8 8.5 45 8.5 66Z"/><path fill-rule="evenodd" transform="translate(648 2)" d="M48 31L46 47C43 36 37 31.8 27 31.8C14 31.8 6 38 6 46C6 65 52 53 52 81C52 93 42 101 26 101C13 101 3 95 1 84C0 78 6 78 7 84C8 94 13 100.2 26 100.2C41 100.2 49 93 49 84C49 62 3 74 3 49C3 38 13 31 27 31C39 31 44 39 48 31Z"/><path fill-rule="evenodd" transform="translate(703 2)" d="M7 25L11 29L7 33L3 29ZM4 36H10V100H4Z"/><path fill-rule="evenodd" transform="translate(718 2)" d="M62 32H68V97C68 121 56 134 34 134C20 134 9 128 6 119C5 114 11 113 12 119Q16 133 34 133C53 133 62 121 62 97V81Q54 101 34 101C-9 101 -9 31 34 31Q54 31 62 51ZM62 54C58 42 49 31.8 34 31.8C-1 31.8 -1 100.2 34 100.2Q54 100.2 62 78Z"/><path fill-rule="evenodd" transform="translate(793 2)" d="M3 32H9V53C14 40 24 31 36 31C50 31 56 39 56 55V100H50V55C50 40 46 32 35 32C23 32 13 44 9 56V100H3Z"/></svg></span><span class="sr-only">Home Staging<br><em>&amp; Interior Design</em></span></h1>
+        <p class="hero-note">We stage homes for sale and design interiors for the people who live in them.</p>
+        <div class="hero-links">
+            <a href="#staging-calculator" class="studio-button">Get a staging estimate
+                <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg>
+            </a>
+            <a class="studio-link" href="#portfolio">View portfolio</a>
         </div>
     </div>
-
-    <!-- Stats bar -->
-    <div class="absolute bottom-0 left-0 right-0 border-t border-white/8">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 py-6">
-            <div class="text-center">
-                <div class="font-heading text-white text-2xl md:text-3xl">5★</div>
-                <div class="label label-light mt-1.5">Client Rating</div>
-            </div>
+    <div class="hero-foot">
+        <a class="explore" href="#services">
+            <svg width="18" height="25" viewBox="0 0 18 25" aria-hidden="true"><path d="M9 1v22m-7-7 7 7 7-7"/></svg>
+            Scroll to explore
+        </a>
+        <div class="feature-controls" role="group" aria-label="Featured interiors">
+            <span class="caption" aria-live="polite">Entryway</span>
+            <span class="feature-count" aria-live="polite" aria-atomic="true"><span id="feature-index">01</span><i></i><span id="feature-total"></span></span>
+            <button type="button" aria-label="Previous interior" data-shift="-1"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M23 9H1m8-8L1 9l8 8"/></svg></button>
+            <button type="button" aria-label="Next interior" data-shift="1"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M1 9h22m-8-8 8 8-8 8"/></svg></button>
         </div>
     </div>
 </section>
 
+<section id="services" class="section bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
 
-<!-- ═══════════════════════════════════════════════
-     MARQUEE
-═══════════════════════════════════════════════ -->
-<div class="bg-white border-y border-gray-100 py-4 overflow-hidden marquee-wrap">
-    <div class="marquee-inner">
-        <!-- Repeated twice for seamless loop -->
-        <span class="inline-flex items-center gap-10 px-8 text-[10px] tracking-[.22em] uppercase text-stone">
-            Home Staging &nbsp;·&nbsp; Interior Design &nbsp;·&nbsp; Accent Furniture &nbsp;·&nbsp; Mood Boards &nbsp;·&nbsp; Wallpaper &amp; Paint &nbsp;·&nbsp; Wall Art &nbsp;·&nbsp; Toronto &nbsp;·&nbsp; Brampton &nbsp;·&nbsp; Realtors &nbsp;·&nbsp; AirBnB &nbsp;·&nbsp; Resale &nbsp;·&nbsp; GTA &nbsp;·&nbsp;
-        </span>
-        <span class="inline-flex items-center gap-10 px-8 text-[10px] tracking-[.22em] uppercase text-stone">
-            Home Staging &nbsp;·&nbsp; Interior Design &nbsp;·&nbsp; Accent Furniture &nbsp;·&nbsp; Mood Boards &nbsp;·&nbsp; Wallpaper &amp; Paint &nbsp;·&nbsp; Wall Art &nbsp;·&nbsp; Toronto &nbsp;·&nbsp; Brampton &nbsp;·&nbsp; Realtors &nbsp;·&nbsp; AirBnB &nbsp;·&nbsp; Resale &nbsp;·&nbsp; GTA &nbsp;·&nbsp;
-        </span>
-        <span class="inline-flex items-center gap-10 px-8 text-[10px] tracking-[.22em] uppercase text-stone">
-            Home Staging &nbsp;·&nbsp; Interior Design &nbsp;·&nbsp; Accent Furniture &nbsp;·&nbsp; Mood Boards &nbsp;·&nbsp; Wallpaper &amp; Paint &nbsp;·&nbsp; Wall Art &nbsp;·&nbsp; Toronto &nbsp;·&nbsp; Brampton &nbsp;·&nbsp; Realtors &nbsp;·&nbsp; AirBnB &nbsp;·&nbsp; Resale &nbsp;·&nbsp; GTA &nbsp;·&nbsp;
-        </span>
-        <span class="inline-flex items-center gap-10 px-8 text-[10px] tracking-[.22em] uppercase text-stone">
-            Home Staging &nbsp;·&nbsp; Interior Design &nbsp;·&nbsp; Accent Furniture &nbsp;·&nbsp; Mood Boards &nbsp;·&nbsp; Wallpaper &amp; Paint &nbsp;·&nbsp; Wall Art &nbsp;·&nbsp; Toronto &nbsp;·&nbsp; Brampton &nbsp;·&nbsp; Realtors &nbsp;·&nbsp; AirBnB &nbsp;·&nbsp; Resale &nbsp;·&nbsp; GTA &nbsp;·&nbsp;
-        </span>
+        <div class="studio-heading">
+            <h2 class="font-heading">Our <em>Services</em></h2>
+            <a href="#contact" class="studio-link">Discuss your project &#8599;</a>
+        </div>
+        <div class="service-list">
+            <div id="professional-home-staging" class="service-card">
+                <img loading="lazy" decoding="async" src="images/portfolio/home-staging/living-room-16.webp" alt="">
+                <h3 class="font-heading text-2xl font-semibold mb-4">Home Staging</h3>
+                <p class="text-stone text-sm leading-relaxed">We arrange furniture and décor for listing photos and showings, with partial and full staging options for sellers and real estate agents.</p>
+            </div>
+
+            <div id="accessory-styling" class="service-card">
+                <img loading="lazy" decoding="async" src="images/portfolio/home-staging/living-room-floral-vignette.webp" alt="">
+                <h3 class="font-heading text-2xl font-semibold mb-4">Accessory Styling</h3>
+                <p class="text-stone text-sm leading-relaxed">We style rooms around your existing furniture with accessories, textiles and artwork to bring the space together for listing photos and showings.</p>
+            </div>
+
+            <div id="interior-design-small-renovation" class="service-card">
+                <img loading="lazy" decoding="async" src="images/portfolio/home-staging/dining-room-open-to-living-room.webp" alt="">
+                <h3 class="font-heading text-2xl font-semibold mb-4">Interior Design</h3>
+                <p class="text-stone text-sm leading-relaxed">We refresh rooms with accent furniture, paint, wallpaper and décor, guided by your taste and how you use the space.</p>
+            </div>
+
+            <div id="airbnb-styling" class="service-card">
+                <img loading="lazy" decoding="async" src="images/portfolio/home-staging/bedroom-tufted-headboard-and-sitting-area.webp" alt="">
+                <h3 class="font-heading text-2xl font-semibold mb-4">Airbnb Styling</h3>
+                <p class="text-stone text-sm leading-relaxed">We style short-term rentals for inviting listing photos and a comfortable stay, with practical layouts and décor for guests.</p>
+            </div>
+
+        </div>
+
+        <div class="text-center reveal mt-10">
+            <p class="text-stone text-base leading-relaxed max-w-lg mx-auto mb-6">Serving Toronto, Brampton, Vaughan, Richmond Hill and the Greater Toronto Area.</p>
+            <a href="#contact" class="btn-dark px-10 py-4 text-[11px] tracking-[.18em] uppercase font-body inline-block cursor-pointer">Get a Free Quote</a>
+            <div class="flex flex-wrap justify-center gap-4 mt-5 text-sm">
+                <a href="#portfolio" class="underline">See our staging portfolio</a>
+                <a href="blog/home-staging-for-toronto-realtors.html" class="underline">Read the pre-listing staging guide</a>
+            </div>
+        </div>
+
     </div>
-</div>
+</section>
 
 
-<!-- ═══════════════════════════════════════════════
-     WHY STAGING
-═══════════════════════════════════════════════ -->
 <section id="why-staging" class="section bg-linen">
     <div class="max-w-7xl mx-auto px-4 md:px-8">
 
         <!-- Why Important -->
         <div class="grid lg:grid-cols-2 gap-16 lg:gap-28 items-center mb-28">
             <div class="reveal-left">
-                <p class="label mb-6">Why It Matters</p>
-                <h2 class="font-heading text-4xl md:text-5xl font-semibold leading-tight mb-8">Why is Staging<br>Important?</h2>
+                <p class="label mb-6">The approach</p>
+                <h2 class="font-heading text-4xl md:text-5xl font-semibold leading-tight mb-8">Why staging <em>matters</em></h2>
                 <div class="divider mb-8 text-ink"></div>
                 <p class="text-stone text-base leading-relaxed mb-8">
                     Home staging helps buyers see how rooms can be used. For listing photos and showings, we arrange furniture, lighting and décor to show the layout and highlight features such as fireplaces and windows.
                 </p>
-                <a href="#services" class="btn-outline-dark px-7 py-3 text-[11px] tracking-[.18em] uppercase font-body inline-block cursor-pointer">Explore Services</a>
+                <a href="#staging-calculator" class="btn-outline-dark px-7 py-3 text-[11px] tracking-[.18em] uppercase font-body inline-block cursor-pointer">Get a staging estimate</a>
             </div>
             <div class="reveal-right">
                 <div class="relative">
@@ -580,16 +560,6 @@
                                      images/portfolio/home-staging/living-room-4.webp 1920w"
                              sizes="(min-width: 1280px) 552px, (min-width: 1024px) calc(50vw - 88px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
                              decoding="async" alt="Beautifully staged living room by NH Home Staging in Toronto" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10"></div>
-                        <div class="relative z-10">
-                            <div class="label label-light mb-3">Staged for Listing</div>
-                            <div class="font-heading text-white text-4xl font-semibold leading-tight">Showcase Your</div>
-                            <div class="font-heading text-white text-4xl font-semibold leading-tight">Home.</div>
-                        </div>
-                    </div>
-                    <div class="absolute -top-6 -right-4 md:top-auto md:-bottom-6 md:-right-8 bg-white border border-gray-100 p-6 shadow-xl w-44">
-                        <div class="font-heading text-ink text-4xl font-semibold">GTA</div>
-                        <div class="text-stone text-xs mt-2 leading-snug">Serving Toronto, Brampton and the GTA</div>
                     </div>
                 </div>
             </div>
@@ -597,11 +567,11 @@
 
         <!-- Small Renovations -->
         <div class="pt-8 border-t border-gray-200 reveal">
-            <p class="label mb-4 text-center">Small Changes, Big Impact</p>
-            <h2 class="font-heading text-4xl md:text-5xl font-semibold text-center max-w-2xl mx-auto leading-tight mb-4">How Small Renovations Give Your Home a New Look</h2>
+            <p class="label mb-4 text-center">Interior design</p>
+            <h2 class="font-heading text-4xl md:text-5xl font-semibold text-center max-w-2xl mx-auto leading-tight mb-4">The <em>finishing touches</em></h2>
             <div class="flex justify-center mb-6"><div class="divider text-ink"></div></div>
             <p class="text-stone text-base leading-relaxed text-center max-w-3xl mx-auto mb-14">
-                We design the Mood Board as per your taste with a <strong class="text-ink font-medium">1st free consultation meeting</strong>, and will pick the accent furniture by shopping around, as well as accessories, wallpapers, paints &amp; wall arts. These renovations will modify the look by adding new accent furniture, curtains, wall art, wallpaper, paint &amp; all other small details.
+                Your first consultation is free. We start with a mood board, then help you choose paint, wallpaper, furniture and art that work with the pieces you already own.
             </p>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div class="text-center reveal d1">
@@ -639,79 +609,11 @@
 </section>
 
 
-<!-- ═══════════════════════════════════════════════
-     SERVICES
-═══════════════════════════════════════════════ -->
-<section id="services" class="section bg-white">
-    <div class="max-w-7xl mx-auto px-4 md:px-8">
-
-        <div class="text-center mb-16 reveal">
-            <p class="label mb-4">What We Offer</p>
-            <h2 class="font-heading text-4xl md:text-5xl font-semibold">Our Services</h2>
-            <div class="flex justify-center mt-5"><div class="divider text-ink"></div></div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 mb-14">
-
-            <div id="professional-home-staging" class="service-card border border-gray-100 p-10 reveal d1">
-                <div class="w-11 h-11 border border-gray-200 flex items-center justify-center mb-8" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-                </div>
-                <div class="w-5 h-px bg-gray-200 mb-6"></div>
-                <h3 class="font-heading text-2xl font-semibold mb-4">Professional Home Staging</h3>
-                <p class="text-stone text-sm leading-relaxed">We arrange furniture and décor for listing photos and showings, with partial and full staging options for sellers and real estate agents.</p>
-            </div>
-
-            <div id="accessory-styling" class="service-card border border-gray-100 p-10 reveal d2">
-                <div class="w-11 h-11 border border-gray-200 flex items-center justify-center mb-8" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 16l5-5 4 4 2-2 7 7"/><circle cx="16" cy="9" r="1"/></svg>
-                </div>
-                <div class="w-5 h-px bg-gray-200 mb-6"></div>
-                <h3 class="font-heading text-2xl font-semibold mb-4">Accessory &amp; Styling Packages</h3>
-                <p class="text-stone text-sm leading-relaxed">We style rooms around your existing furniture with accessories, textiles and artwork to bring the space together for listing photos and showings.</p>
-            </div>
-
-            <div id="interior-design-small-renovation" class="service-card border border-gray-100 p-10 reveal d3">
-                <div class="w-11 h-11 border border-gray-200 flex items-center justify-center mb-8" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                </div>
-                <div class="w-5 h-px bg-gray-200 mb-6"></div>
-                <h3 class="font-heading text-2xl font-semibold mb-4">Interior Design</h3>
-                <p class="text-stone text-sm leading-relaxed">We refresh rooms with accent furniture, paint, wallpaper and décor, guided by your taste and how you use the space.</p>
-            </div>
-
-            <div id="airbnb-styling" class="service-card border border-gray-100 p-10 reveal d4">
-                <div class="w-11 h-11 border border-gray-200 flex items-center justify-center mb-8" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18V6m0 9h18v3M3 12h18v3M7 12V9h5v3"/></svg>
-                </div>
-                <div class="w-5 h-px bg-gray-200 mb-6"></div>
-                <h3 class="font-heading text-2xl font-semibold mb-4">Airbnb Styling</h3>
-                <p class="text-stone text-sm leading-relaxed">We style short-term rentals for inviting listing photos and a comfortable stay, with practical layouts and décor for guests.</p>
-            </div>
-
-        </div>
-
-        <div class="text-center reveal">
-            <p class="text-stone text-base leading-relaxed max-w-lg mx-auto mb-6">Serving Toronto, Brampton, Vaughan, Richmond Hill and the Greater Toronto Area.</p>
-            <a href="#contact" class="btn-dark px-10 py-4 text-[11px] tracking-[.18em] uppercase font-body inline-block cursor-pointer">Get a Free Quote</a>
-            <div class="flex flex-wrap justify-center gap-4 mt-5 text-sm">
-                <a href="#portfolio" class="underline">See our staging portfolio</a>
-                <a href="blog/home-staging-for-toronto-realtors.html" class="underline">Read the pre-listing staging guide</a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════════
-     PORTFOLIO
-═══════════════════════════════════════════════ -->
 <section id="portfolio" class="section bg-linen">
     <div class="max-w-7xl mx-auto px-4 md:px-8">
 
         <div class="text-center mb-14 reveal">
-            <p class="label mb-4">Our Work</p>
+            <p class="label mb-4">Selected work</p>
             <h2 class="font-heading text-4xl md:text-5xl font-semibold">Portfolio</h2>
             <div class="flex justify-center mt-5 mb-6"><div class="divider text-ink"></div></div>
             <p class="text-stone text-sm max-w-lg mx-auto">Real transformations across the Greater Toronto Area. Click any photo to explore.</p>
@@ -832,7 +734,7 @@
     <div class="max-w-7xl mx-auto px-4 md:px-8">
         <div class="text-center">
             <p class="label mb-4">Google Reviews</p>
-            <h2 id="review-title" class="font-heading text-4xl md:text-5xl font-semibold">What Clients Say</h2>
+            <h2 id="review-title" class="font-heading text-4xl md:text-5xl font-semibold">What clients <em>say</em></h2>
         </div>
         <div class="reviews">
             <article class="client-review">
@@ -1002,7 +904,7 @@
 <section id="staging-calculator" class="section bg-warm-white" aria-labelledby="staging-calculator-title">
     <div class="max-w-7xl mx-auto px-4 md:px-8">
         <div class="mb-10">
-            <h2 id="staging-calculator-title" class="font-heading text-4xl md:text-5xl font-semibold">Staging Quote Calculator</h2>
+            <h2 id="staging-calculator-title" class="font-heading text-4xl md:text-5xl font-semibold">Staging <em>quote calculator</em></h2>
             <p class="text-stone mt-4">Get a price range for a vacant home or message us about staging an occupied home.</p>
         </div>
         <form id="staging-estimator" class="estimate-form" hidden>
@@ -1362,7 +1264,7 @@ const CONTACT_TO_EMAIL       = 'info@nhhomestaging.ca';
 ────────────────────────────────────────── */
 const RECAPTCHA_SITE_KEY = '6LdglRgtAAAAAA6iK9zKX77pJPdrW7_sDNZu2RUt';
 
-const LOCAL_QUOTE_PREVIEW = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const LOCAL_QUOTE_PREVIEW = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
 /* Client-side rate limit: 1 send per minute, max 3 per hour, per send path. */
 const SEND_COOLDOWN_MS = 60 * 1000;
@@ -1428,6 +1330,9 @@ function recordSend(key) {
    Navbar — scroll state
 ────────────────────────────────────────── */
 const navbar = document.getElementById('navbar');
+new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('below-hero', !entry.isIntersecting);
+}, {rootMargin: '-110px 0px 0px 0px'}).observe(document.getElementById('home'));
 window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 72);
 }, { passive: true });
@@ -1477,6 +1382,11 @@ function sendChat() {
     const msg   = document.getElementById('c-msg').value.trim();
     const cErr  = document.getElementById('c-error');
     if (!name || !msg) { cErr.classList.remove('hidden'); return; }
+    if (location.protocol === 'file:') {
+        cErr.textContent = 'Preview only. No message was sent.';
+        cErr.classList.remove('hidden');
+        return;
+    }
     if (!canSend('chat')) {
         cErr.textContent = 'You’ve recently sent a message. Please wait a little before sending another.';
         cErr.classList.remove('hidden');
@@ -1671,7 +1581,65 @@ setTimeout(() => {
 /* ──────────────────────────────────────────
    Portfolio Gallery
 ────────────────────────────────────────── */
+const featuredInteriors = [
+    {
+        "src": "images/portfolio/enhanced/entryway.webp",
+        "room": "Entryway",
+        "alt": "Wood console table with a patterned white ottoman beneath a window beside a round mirror"
+    },
+    {
+        "src": "images/portfolio/enhanced/bedroom.webp",
+        "room": "Bedroom",
+        "alt": "A bedroom seating area with two armchairs, a wood sideboard and neutral wall art"
+    },
+    {
+        "src": "images/portfolio/enhanced/living-room-detail.webp",
+        "room": "Living room",
+        "alt": "Light sofas with rust and sage pillows around a glass coffee table with a chessboard"
+    },
+    {
+        "src": "images/portfolio/enhanced/dining-detail.webp",
+        "room": "Dining room",
+        "alt": "White dining chairs and brass candlesticks below a black pendant"
+    },
+    {
+        "src": "images/portfolio/enhanced/family-room.webp",
+        "room": "Family room",
+        "alt": "Cream seating facing navy blue built-in shelving and a television"
+    },
+    {
+        "src": "images/portfolio/enhanced/fireplace.webp",
+        "room": "Living room",
+        "alt": "Two cream armchairs beside a green stone fireplace and a round brass mirror"
+    },
+    {
+        "src": "images/portfolio/enhanced/french-doors.webp",
+        "room": "Dining room",
+        "alt": "An oval dining table and chandelier beside French doors"
+    },
+    {
+        "src": "images/portfolio/enhanced/reading-corner.webp",
+        "room": "Reading corner",
+        "alt": "A cream armchair, reading lamp and wood side table beside the fireplace"
+    },
+    {
+        "src": "images/portfolio/enhanced/dining-room.webp",
+        "room": "Dining room",
+        "alt": "A pendant light over an oval table facing a sideboard and abstract artwork"
+    },
+    {
+        "src": "images/portfolio/enhanced/living-room.webp",
+        "room": "Living room",
+        "alt": "Two white sofas and a glass coffee table facing a bright bay window"
+    },
+    {
+        "src": "images/portfolio/enhanced/dining-cabinetry.webp",
+        "room": "Dining room",
+        "alt": "A white dining table set in front of built-in glass cabinets"
+    }
+];
 var portfolioDescriptions = {
+    ...Object.fromEntries(featuredInteriors.map(({src, alt}) => [src, alt])),
     'images/portfolio/home-staging/living-room-fireplace-neutral-seating.webp': 'Staged living room with a fireplace, white seating and a striped rug',
     'images/portfolio/home-staging/living-room-glass-block-window.webp': 'Curved sofa and abstract artwork beside a glass-block window',
     'images/portfolio/home-staging/bedroom-tufted-headboard-and-sitting-area.webp': 'Staged bedroom with a tufted headboard, layered bedding and a sitting area',
@@ -1707,7 +1675,7 @@ var portfolioDescriptions = {
 };
 
 var portfolioImages = Object.keys(portfolioDescriptions);
-var portfolioInitCount = 12;
+var portfolioInitCount = 6;
 var portfolioLightboxIdx = 0;
 
 function portfolioAltText(src) {
@@ -1715,11 +1683,12 @@ function portfolioAltText(src) {
 }
 
 function createPortfolioItem(src) {
-    var div = document.createElement('div');
+    var div = document.createElement('button');
+    div.type = 'button';
     div.className = 'portfolio-item relative overflow-hidden cursor-pointer';
     div.setAttribute('data-src', src);
     var img = document.createElement('img');
-    img.src = src;
+    img.src = src.includes('/enhanced/') ? src.replace('.webp', '-680.webp') : src;
     img.alt = portfolioAltText(src);
     img.loading = 'lazy';
     img.decoding = 'async';
@@ -1852,91 +1821,21 @@ function lbNext() {
     updatePortfolioLightbox();
 }
 
-/* ──────────────────────────────────────────
-   Cursor particle effect (hero section)
-────────────────────────────────────────── */
-(function() {
-    if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    var canvas = document.getElementById('cursor-canvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var pts = [];
-    var heroEl = document.getElementById('home');
-
-    function resize() {
-        canvas.width = heroEl.offsetWidth;
-        canvas.height = heroEl.offsetHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    heroEl.addEventListener('mousemove', function(e) {
-        if (!pts.length) requestAnimationFrame(draw);
-        var rect = heroEl.getBoundingClientRect();
-        var mx = e.clientX - rect.left;
-        var my = e.clientY - rect.top;
-        for (var i = 0; i < 4; i++) {
-            if (pts.length > 260) break;
-            var gold = Math.random() > 0.65;
-            pts.push({
-                x: mx + (Math.random() - 0.5) * 12,
-                y: my + (Math.random() - 0.5) * 12,
-                vx: (Math.random() - 0.5) * 0.7,
-                vy: -(Math.random() * 0.9 + 0.25),
-                r: Math.random() * 1.9 + 0.3,
-                a: Math.random() * 0.55 + 0.25,
-                decay: Math.random() * 0.013 + 0.007,
-                gold: gold
-            });
-        }
-    });
-
-    /* Click burst */
-    heroEl.addEventListener('click', function(e) {
-        if (!pts.length) requestAnimationFrame(draw);
-        var rect = heroEl.getBoundingClientRect();
-        var mx = e.clientX - rect.left;
-        var my = e.clientY - rect.top;
-        for (var i = 0; i < 18; i++) {
-            var angle = (i / 18) * Math.PI * 2;
-            var spd = Math.random() * 2 + 0.8;
-            pts.push({
-                x: mx, y: my,
-                vx: Math.cos(angle) * spd,
-                vy: Math.sin(angle) * spd - 0.5,
-                r: Math.random() * 2 + 0.5,
-                a: 0.8,
-                decay: 0.018,
-                gold: Math.random() > 0.4
-            });
-        }
-    });
-
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pts = pts.filter(function(p) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.025;
-            p.a -= p.decay;
-            if (p.a <= 0) return false;
-            var cr = p.gold ? '212,175,55' : '255,255,255';
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(' + cr + ',' + p.a + ')';
-            ctx.fill();
-            if (p.r > 1.1) {
-                var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
-                g.addColorStop(0, 'rgba(' + cr + ',' + (p.a * 0.18) + ')');
-                g.addColorStop(1, 'rgba(' + cr + ',0)');
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
-                ctx.fillStyle = g;
-                ctx.fill();
-            }
-            return true;
+// The opening photograph stays still until a visitor chooses another room.
+(() => {
+    const image = document.getElementById('feature-image');
+    const photos = featuredInteriors;
+    document.getElementById('feature-total').textContent = photos.length;
+    let current = 0;
+    for (const button of document.querySelectorAll('[data-shift]')) {
+        button.addEventListener('click', () => {
+            current = (current + Number(button.dataset.shift) + photos.length) % photos.length;
+            const {src, alt, room} = photos[current];
+            image.src = src;
+            image.alt = alt;
+            document.querySelector('.feature-controls .caption').textContent = room;
+            document.getElementById('feature-index').textContent = String(current + 1).padStart(2, '0');
         });
-        if (pts.length) requestAnimationFrame(draw);
     }
 })();
 
